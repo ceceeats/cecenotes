@@ -9,6 +9,12 @@ This repo is public, so never commit prices, supplier or factory names, order nu
 - File and page names: short project name plus version number (e.g. "Pendant Lab v27").
 - Commit to `main` only work Cece would clearly approve; anything uncertain goes on a branch and gets asked about.
 
+## Branches (experiments)
+- Everyone with access can edit everything, including `main`, which goes live on cecenotes.co straight away.
+- Experiments and ideas go on their own branch named `play-<topic>` (e.g. `play-bezel`, `play-colors`). One topic per branch. Each branch gets its own Cloudflare preview link; the live site is untouched until it is merged into `main`.
+- Before the first push in a session, ask whoever you are working with: "Branch or live?" If they are not sure, use a branch.
+- Merging a branch into `main` (and deleting old branches) only when the person asks for it.
+
 ## Phone first, then laptop
 - Build and check the phone look first (390 px wide), then the laptop look (1280 px), as two separate layouts. Laptop can show more and bigger; phone stays compact.
 - Before every push: render the page at phone width, look at every section, fix anything cut off, overlapping or broken. No text may be cut off on the phone.
