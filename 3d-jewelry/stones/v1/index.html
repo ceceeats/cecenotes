@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Stone Lab v1 · CC Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Stone Lab: one bezel set birthstone at a time. Light only, cool colours. 3D view on top (phone) or left (laptop), tabbed controls beside it. */
+:root{--bg:#F4F7F8;--paper:#FFFFFF;--ink:#24333B;--soft:#6C7C84;--line:#E1E8EB;--line2:#CBD6DB;--act:#3E6E8E;--onact:#fff;--acc:#B98A4E;
+--lift:0 1px 2px rgba(36,51,59,.06),0 8px 20px -12px rgba(36,51,59,.28);--display:'Instrument Serif',Georgia,serif;--ui:'Manrope',system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:14px;line-height:1.4}
+.app{max-width:1280px;margin:0 auto;padding:10px max(12px,env(safe-area-inset-left)) 24px;display:flex;flex-direction:column;gap:8px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+.eyebrow{font-size:10px;letter-spacing:.22em;color:var(--act);font-weight:600;text-transform:uppercase}
+.eyebrow a{color:inherit;text-decoration:none}
+h1{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(28px,3.4vw,38px);line-height:1}
+.seg{display:inline-flex;border:1px solid var(--line2);background:var(--paper);border-radius:999px;padding:2px;flex-wrap:nowrap}
+.seg button{font-family:var(--ui);font-size:12.5px;border:0;background:transparent;color:var(--ink);min-height:32px;padding:0 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--act);color:var(--onact)}
+.btn{font-family:var(--ui);font-size:12.5px;border:1px solid var(--line2);background:var(--paper);color:var(--ink);min-height:34px;padding:0 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.btn.main{background:var(--act);color:#fff;border-color:var(--act)}
+.read{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.cell{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:5px 9px;box-shadow:var(--lift);min-width:0}
+.cell .k{display:block;font-size:9.5px;letter-spacing:.14em;color:var(--soft);text-transform:uppercase;white-space:nowrap}
+.cell b{display:block;font-family:var(--display);font-weight:400;font-size:21px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.work{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(340px,1fr);gap:10px;align-items:start}
+.view{position:sticky;top:8px;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--lift);height:calc(100vh - 150px);min-height:420px;background:radial-gradient(120% 100% at 50% 25%,#FFFFFF,#DCE5E9 70%,#C9D5DA)}
+.view canvas{display:block;width:100%;height:100%;touch-action:none}
+.views{position:absolute;right:8px;top:8px;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.views button{font-family:var(--ui);font-size:11.5px;border:1px solid var(--line2);background:rgba(255,255,255,.85);color:var(--ink);min-height:30px;padding:0 9px;border-radius:999px;cursor:pointer}
+.views button[aria-pressed="true"]{background:var(--act);color:#fff;border-color:var(--act)}
+.tag{position:absolute;left:10px;bottom:8px;font-size:10.5px;letter-spacing:.12em;color:var(--soft);pointer-events:none;text-transform:uppercase}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--lift);padding:4px 12px 12px;min-width:0}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line2)}
+.tabs button{flex:1;font-family:var(--ui);font-size:13px;border:0;background:transparent;color:var(--soft);min-height:40px;padding:0 6px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--act);font-weight:600}
+.pane{display:none;padding-top:10px;flex-direction:column;gap:9px}.pane.on{display:flex}
+.h{font-size:9.5px;letter-spacing:.16em;color:var(--soft);text-transform:uppercase;font-weight:600;margin:2px 0 -3px}
+.row{display:grid;grid-template-columns:86px minmax(0,1fr) 66px;gap:8px;align-items:center}
+.row label{font-size:12.5px;color:var(--ink);white-space:nowrap}
+.row.off{opacity:.35;pointer-events:none}
+input[type=range]{width:100%;accent-color:var(--act);height:24px;margin:0}
+input[type=number]{font-family:var(--ui);font-size:16px;width:100%;min-height:32px;padding:0 6px;border:1px solid var(--line2);border-radius:7px;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{font-size:11.5px;color:var(--soft);margin:-4px 0 0}
+.line{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.line .lab{font-size:12.5px;min-width:86px}
+.shapes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.shapes button,.stones button{font-family:var(--ui);border:1px solid var(--line2);background:var(--paper);border-radius:10px;cursor:pointer;padding:5px 2px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink);font-size:10.5px;min-width:0}
+.shapes svg{width:28px;height:28px}
+.shapes button[aria-pressed="true"],.stones button[aria-pressed="true"]{border-color:var(--act);box-shadow:0 0 0 1.5px var(--act) inset;background:#EEF4F7}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips button{font-family:var(--ui);font-size:12.5px;border:1px solid var(--line2);background:var(--paper);border-radius:999px;min-height:30px;padding:0 10px;cursor:pointer;color:var(--ink)}
+.chips button[aria-pressed="true"]{background:var(--act);color:#fff;border-color:var(--act)}
+.stones{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+.stones .sw{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.18)}
+.stones small{font-size:9.5px;color:var(--soft);line-height:1.1;text-align:center}
+.series{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
+.card{position:relative;border:1px solid var(--line2);border-radius:10px;background:var(--bg);cursor:pointer;padding:0 0 4px;overflow:hidden;text-align:center}
+.card img{width:100%;aspect-ratio:1;display:block;object-fit:cover;background:#E8EEF1}
+.card span{display:block;font-size:10.5px;line-height:1.2;padding:3px 4px 0}
+.card .x{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:var(--ink);cursor:pointer;font-size:13px;line-height:22px;padding:0}
+.empty{font-size:12px;color:var(--soft)}
+@media (max-width:860px){
+ .work{grid-template-columns:1fr}
+ .view{height:44vh;min-height:250px;top:0;z-index:5;border-radius:12px}
+ .read{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .cell b{font-size:18px}
+ .stones{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@media (max-width:480px){
+ .app{padding:6px 8px 20px;gap:6px}
+ h1{font-size:26px}
+ .row{grid-template-columns:72px minmax(0,1fr) 60px;gap:6px}
+ .row label,.line .lab{font-size:12px}.line .lab{min-width:72px}
+ .shapes{gap:3px}.shapes button{font-size:9.5px;padding:4px 0 3px}.shapes svg{width:24px;height:24px}
+ .tabs button{font-size:12.5px;padding:0 2px}
+ .seg button{padding:0 9px;font-size:12px}
+ .read{gap:4px}.cell{padding:4px 7px}.cell b{font-size:16.5px}.cell .k{font-size:8.5px;letter-spacing:.1em}
+ .views button{min-height:27px;padding:0 7px;font-size:11px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="top">
+  <div><div class="eyebrow"><a href="../../../">CC Notes</a> · <a href="../../">Pendant Lab</a> · Birthstones</div><h1>Stone Lab</h1></div>
+  <div class="line"><span class="seg" id="styleSeg"><button type="button" data-v="dangle">Dangle</button><button type="button" data-v="double">Double ring</button></span>
+   <button class="btn" id="resetB" type="button">Reset</button><button class="btn main" id="saveB" type="button">Add to series</button></div>
+ </header>
+ <section class="read" aria-label="Measurements">
+  <div class="cell"><span class="k">Stone</span><b id="rStone">3.0 mm</b></div>
+  <div class="cell"><span class="k">Bezel</span><b id="rBezel">0 mm</b></div>
+  <div class="cell"><span class="k">Length</span><b id="rLen">0 mm</b></div>
+  <div class="cell"><span class="k">Depth</span><b id="rDepth">0 mm</b></div>
+  <div class="cell"><span class="k">Metal</span><b id="rMetal">0 g</b></div>
+  <div class="cell"><span class="k">Stone wt</span><b id="rCt">0 ct</b></div>
+ </section>
+ <div class="work">
+  <div class="view" id="stage">
+   <div class="views" id="views"><button type="button" data-v="q">3/4</button><button type="button" data-v="f">Front</button><button type="button" data-v="s">Side</button><button type="button" data-v="t">Top</button><button type="button" id="swingB" aria-pressed="false">Swing</button></div>
+   <div class="tag" id="tag">Drag to turn · pinch to zoom</div>
+  </div>
+  <div class="panel">
+   <div class="tabs" role="tablist">
+    <button type="button" data-tab="stone" aria-selected="true">Stone</button><button type="button" data-tab="bezel" aria-selected="false">Bezel</button><button type="button" data-tab="rings" aria-selected="false">Rings</button><button type="button" data-tab="metal" aria-selected="false">Metal</button><button type="button" data-tab="series" aria-selected="false">Series</button>
+   </div>
+   <div class="pane on" id="p-stone">
+    <div class="h">Shape</div><div class="shapes" id="shapes"></div>
+    <div class="h">Size</div><div class="chips" id="sizes"></div>
+    <div class="row"><label for="size">Length</label><input type="range" id="size" min="1.5" max="10" step="0.1"><input type="number" id="sizeN" step="0.1" inputmode="decimal"></div>
+    <div class="row" id="ratioRow"><label for="ratio">Long : wide</label><input type="range" id="ratio" min="1" max="2.4" step="0.05"><input type="number" id="ratioN" step="0.05" inputmode="decimal"></div>
+    <div class="row" id="cornerRow"><label for="corner">Corners</label><input type="range" id="corner" min="0" max="1" step="0.01"><input type="number" id="cornerN" step="0.05" inputmode="decimal"></div>
+    <div class="row"><label for="turn">Turn stone</label><input type="range" id="turn" min="-90" max="90" step="1"><input type="number" id="turnN" step="1" inputmode="decimal"></div>
+    <p class="note">Turn 45 on a square sets it on point. Length is the long side in mm.</p>
+    <div class="h">Birthstone</div><div class="stones" id="stones"></div>
+   </div>
+   <div class="pane" id="p-bezel">
+    <div class="row"><label for="wall">Wall</label><input type="range" id="wall" min="0.12" max="1.2" step="0.01"><input type="number" id="wallN" step="0.05" inputmode="decimal"></div>
+    <div class="row"><label for="face">Flat face</label><input type="range" id="face" min="0" max="1.6" step="0.01"><input type="number" id="faceN" step="0.05" inputmode="decimal"></div>
+    <p class="note">Flat face widens the front rim into a flat frame, so the piece still reads as it turns.</p>
+    <div class="row"><label for="round">Roundness</label><input type="range" id="round" min="0" max="1" step="0.01"><input type="number" id="roundN" step="0.05" inputmode="decimal"></div>
+    <div class="row"><label for="puff">Puff</label><input type="range" id="puff" min="0" max="0.7" step="0.01"><input type="number" id="puffN" step="0.05" inputmode="decimal"></div>
+    <div class="row"><label for="top">Top</label><input type="range" id="top" min="0" max="1.3" step="0.01"><input type="number" id="topN" step="0.05" inputmode="decimal"></div>
+    <div class="row"><label for="bot">Bottom</label><input type="range" id="bot" min="0" max="1.15" step="0.01"><input type="number" id="botN" step="0.05" inputmode="decimal"></div>
+    <p class="note">Top 1 = flush with the table. Bottom 1 = flush with the tip.</p>
+    <div class="row"><label for="grip">Grip</label><input type="range" id="grip" min="0" max="0.7" step="0.01"><input type="number" id="gripN" step="0.05" inputmode="decimal"></div>
+    <div class="line"><span class="lab">Back</span><span class="seg" id="backSeg"><button type="button" data-v="open">Open</button><button type="button" data-v="closed">Closed</button></span></div>
+    <div class="line"><span class="lab">Quick</span><span class="chips" id="bezPre"><button type="button" data-v="thin">Thin flush</button><button type="button" data-v="round">Round rim</button><button type="button" data-v="flat">Flat frame</button><button type="button" data-v="puffy">Puffy</button></span></div>
+   </div>
+   <div class="pane" id="p-rings">
+    <div class="line"><span class="lab">Style</span><span class="seg" id="styleSeg2"><button type="button" data-v="dangle">Dangle</button><button type="button" data-v="double">Double ring</button></span></div>
+    <div class="line"><span class="lab">Rings face</span><span class="seg" id="faceSeg"><button type="button" data-v="turned">Turned 90°</button><button type="button" data-v="front">Front</button></span></div>
+    <div class="h">Top ring</div>
+    <div class="row"><label for="tID">Opening</label><input type="range" id="tID" min="0.6" max="4" step="0.05"><input type="number" id="tIDN" step="0.1" inputmode="decimal"></div>
+    <div class="row"><label for="tW">Wire</label><input type="range" id="tW" min="0.25" max="1.2" step="0.01"><input type="number" id="tWN" step="0.05" inputmode="decimal"></div>
+    <div class="row"><label for="tAt">Position</label><input type="range" id="tAt" min="-90" max="90" step="1"><input type="number" id="tAtN" step="1" inputmode="decimal"></div>
+    <div class="h" id="bH">Bottom ring</div>
+    <div class="row" id="bIDRow"><label for="bID">Opening</label><input type="range" id="bID" min="0.6" max="4" step="0.05"><input type="number" id="bIDN" step="0.1" inputmode="decimal"></div>
+    <div class="row" id="bWRow"><label for="bW">Wire</label><input type="range" id="bW" min="0.25" max="1.2" step="0.01"><input type="number" id="bWN" step="0.05" inputmode="decimal"></div>
+    <div class="row" id="bAtRow"><label for="bAt">Position</label><input type="range" id="bAt" min="-90" max="90" step="1"><input type="number" id="bAtN" step="1" inputmode="decimal"></div>
+    <div class="line" id="matchLine"><span class="lab"></span><button class="btn" type="button" id="matchB">Bottom same as top</button></div>
+    <div class="row"><label for="fuse">Fused in</label><input type="range" id="fuse" min="0" max="0.9" step="0.01"><input type="number" id="fuseN" step="0.05" inputmode="decimal"></div>
+    <p class="note">Opening is the inside of the ring in mm. Position moves the ring around the bezel (0 = straight up or down).</p>
+   </div>
+   <div class="pane" id="p-metal">
+    <div class="line"><span class="lab">Metal</span><span class="seg" id="metalSeg"><button type="button" data-v="y14">14k</button><button type="button" data-v="y18">18k</button><button type="button" data-v="r14">Rose</button><button type="button" data-v="w14">White</button><button type="button" data-v="s925">925</button></span></div>
+    <div class="line"><span class="lab">Finish</span><span class="seg" id="finSeg"><button type="button" data-v="polish">Polish</button><button type="button" data-v="satin">Satin</button><button type="button" data-v="matte">Matte</button></span></div>
+    <p class="note">Weights are estimates from the 3D volume. Stone weight uses each stone's own density.</p>
+   </div>
+   <div class="pane" id="p-series">
+    <p class="note" style="margin:0">Each saved stone stays on this device. Tap one to load it back.</p>
+    <div class="series" id="series"></div>
+   </div>
+  </div>
+ </div>
+</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const $ = id => document.getElementById(id);
+
+// ---------- data ----------
+const STONES = [
+ ['jan','Jan','Garnet','#7A1428',3.95],['feb','Feb','Amethyst','#8A4DB3',2.65],['mar','Mar','Aquamarine','#9FD3E6',2.7],['apr','Apr','Diamond','#F4F8FB',3.52],
+ ['may','May','Emerald','#1E8A57',2.72],['jun','Jun','Alexandrite','#8E70B6',3.73],['jul','Jul','Ruby','#B80F37',4.0],['aug','Aug','Peridot','#9BC23C',3.34],
+ ['sep','Sep','Sapphire','#1E4CAD',4.0],['oct','Oct','Tourmaline','#EE8BB4',3.06],['nov','Nov','Citrine','#F0AE2E',2.65],['dec','Dec','Blue topaz','#2BA3D8',3.53],
+ ['wtop','','White topaz','#E6ECF1',3.53],['pcz','','Pink CZ','#F2A2C3',5.7],['champ','','Champagne','#E8C995',3.52],['black','','Smoky','#8C8079',2.65]];
+const SBY = Object.fromEntries(STONES.map(s => [s[0], s]));
+const SHAPES = [['round','Round'],['oval','Oval'],['square','Square'],['cushion','Cushion'],['diamond','Diamond'],['marquise','Marquise'],['pear','Pear']];
+const RATIO0 = { round: 1, oval: 1.35, square: 1, cushion: 1, diamond: 1.3, marquise: 2, pear: 1.5 };
+const METAL = { y14: [0xE2B96C, 13.1, '14k'], y18: [0xEBC263, 15.6, '18k'], r14: [0xE2A487, 13.1, '14k rose'], w14: [0xE6E2D8, 13.0, '14k white'], s925: [0xE2E2DE, 10.36, '925'] };
+const FINISH = { polish: [0.08, 0.5], satin: [0.3, 0.1], matte: [0.45, 0] };
+const DEF = { shape: 'round', size: 3, ratio: 1, corner: 0.2, turn: 0, stone: 'apr', wall: 0.3, face: 0, round: 0.6, puff: 0, top: 1, bot: 1, grip: 0.2, back: 'open',
+ style: 'dangle', facing: 'turned', tID: 1.6, tW: 0.5, tAt: 0, bID: 1.2, bW: 0.45, bAt: 0, fuse: 0.35, metal: 'y14', finish: 'polish' };
+const RANGES = ['size','ratio','corner','turn','wall','face','round','puff','top','bot','grip','tID','tW','tAt','bID','bW','bAt','fuse'];
+let P = { ...DEF };
+try { if (location.hash.length > 2) P = { ...DEF, ...JSON.parse(decodeURIComponent(location.hash.slice(1))) }; } catch (e) {}
+
+// ---------- outline maths (mm, y up, counter clockwise) ----------
+const area = a => { let s = 0; for (let i = 0; i < a.length; i++) { const p = a[i], q = a[(i + 1) % a.length]; s += p[0] * q[1] - q[0] * p[1]; } return s / 2; };
+const perim = a => { let s = 0; for (let i = 0; i < a.length; i++) { const p = a[i], q = a[(i + 1) % a.length]; s += Math.hypot(q[0] - p[0], q[1] - p[1]); } return s; };
+function resample(a, m) { const n = a.length, cum = [0]; for (let i = 1; i <= n; i++) cum.push(cum[i - 1] + Math.hypot(a[i % n][0] - a[i - 1][0], a[i % n][1] - a[i - 1][1]));
+ const tot = cum[n], o = []; let j = 0; for (let k = 0; k < m; k++) { const s = k * tot / m; while (cum[j + 1] < s) j++; const u = (s - cum[j]) / ((cum[j + 1] - cum[j]) || 1), p = a[j], q = a[(j + 1) % n]; o.push([p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u]); } return o; }
+function rpoly(V, rc, seg = 12) { const out = [], n = V.length;
+ for (let i = 0; i < n; i++) { const v = V[i], a = V[(i - 1 + n) % n], b = V[(i + 1) % n];
+  let u1 = [a[0] - v[0], a[1] - v[1]], u2 = [b[0] - v[0], b[1] - v[1]]; const l1 = Math.hypot(...u1), l2 = Math.hypot(...u2); u1 = [u1[0] / l1, u1[1] / l1]; u2 = [u2[0] / l2, u2[1] / l2];
+  const h = Math.acos(Math.max(-1, Math.min(1, u1[0] * u2[0] + u1[1] * u2[1]))) / 2; let d = Math.min(rc / Math.tan(h), 0.48 * Math.min(l1, l2)); const r = d * Math.tan(h);
+  const bx = u1[0] + u2[0], by = u1[1] + u2[1], bl = Math.hypot(bx, by) || 1, c = [v[0] + bx / bl * r / Math.sin(h), v[1] + by / bl * r / Math.sin(h)];
+  const a1 = Math.atan2(v[1] + u1[1] * d - c[1], v[0] + u1[0] * d - c[0]), a2 = Math.atan2(v[1] + u2[1] * d - c[1], v[0] + u2[0] * d - c[0]);
+  let da = a2 - a1; while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI;
+  for (let k = 0; k <= seg; k++) { const t = a1 + da * k / seg; out.push([c[0] + r * Math.cos(t), c[1] + r * Math.sin(t)]); } }
+ return out; }
+function param(fx, fy, n = 400) { const o = []; for (let k = 0; k < n; k++) { const t = k / n * Math.PI * 2; o.push([fx(t), fy(t)]); } return o; }
+function outline(shape, L, W, corner) {
+ let o; const a = W / 2, b = L / 2, sg = Math.sign;
+ if (shape === 'round') o = param(t => a * Math.cos(t), t => a * Math.sin(t));
+ else if (shape === 'oval') o = param(t => a * Math.cos(t), t => b * Math.sin(t));
+ else if (shape === 'square') o = rpoly([[-a, -b], [a, -b], [a, b], [-a, b]], Math.max(0.05, corner * Math.min(a, b) * 0.9));
+ else if (shape === 'cushion') { const e = 2 / (2.4 + (1 - corner) * 3.2); o = param(t => a * sg(Math.cos(t)) * Math.abs(Math.cos(t)) ** e, t => b * sg(Math.sin(t)) * Math.abs(Math.sin(t)) ** e); }
+ else if (shape === 'diamond') o = rpoly([[0, -b], [a, 0], [0, b], [-a, 0]], Math.max(0.04, corner * Math.min(a, b) * 0.6));
+ else if (shape === 'marquise') { const e = 1.75 - corner * 0.6; o = param(t => a * sg(Math.cos(t)) * Math.abs(Math.cos(t)) ** e, t => b * Math.sin(t)); }
+ else { const raw = param(t => Math.sin(t) * Math.sin(t / 2) ** (1.1 - corner * 0.5), t => Math.cos(t)); let mx = 0; raw.forEach(p => mx = Math.max(mx, Math.abs(p[0]))); o = raw.map(p => [-p[0] / mx * a, p[1] * b]); }
+ if (area(o) < 0) o.reverse();
+ let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const [x, y] of o) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+ return o.map(([x, y]) => [x - (x0 + x1) / 2, y - (y0 + y1) / 2]); }
+const rot = (o, deg) => { const c = Math.cos(deg * Math.PI / 180), s = Math.sin(deg * Math.PI / 180); return o.map(([x, y]) => [x * c - y * s, x * s + y * c]); };
+function normals(a) { const n = a.length; return a.map((c, i) => { const p = a[(i - 1 + n) % n], q = a[(i + 1) % n], tx = q[0] - p[0], ty = q[1] - p[1], l = Math.hypot(tx, ty) || 1; return [ty / l, -tx / l]; }); }
+const ss = t => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
+
+// ---------- 3D scene ----------
+const stage = $('stage');
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1)); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05; renderer.setClearColor(0xffffff, 0);
+stage.prepend(renderer.domElement);
+const scene = new THREE.Scene(), pmrem = new THREE.PMREMGenerator(renderer);
+function studioEnv() { const sc = new THREE.Scene(), g = new THREE.SphereGeometry(60, 48, 24), p = g.attributes.position, col = [];
+ for (let i = 0; i < p.count; i++) { const t = (p.getY(i) / 60 + 1) / 2, c = 0.08 + 0.45 * t; col.push(c, c * 1.01, c * 1.03); }
+ g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); sc.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide })));
+ const box = (w, h, x, y, z, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })); m.material.color.setScalar(k); m.position.set(x, y, z); m.lookAt(0, 0, 0); sc.add(m); };
+ box(5, 3, 14, 26, 30, 6); box(4, 2.5, -18, 20, 34, 5); box(34, 20, 0, 30, 38, 2); box(12, 44, -46, 4, 12, 1.6); box(12, 44, 46, 4, 12, 1.4); box(30, 16, 0, 36, -30, 1.2); box(60, 6, 0, -22, 40, 0.5);
+ box(2, 2, 6, 4, 30, 9); box(1.5, 1.5, -8, -6, 28, 7); return sc; }
+scene.environment = pmrem.fromScene(studioEnv(), 0.02).texture;
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 600), controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.minDistance = 4; controls.maxDistance = 200;
+[[0xfff0d8, 1.1, [-20, 30, 40]], [0xdfe8ff, 0.35, [30, -10, 20]], [0xfff3e2, 0.9, [15, 20, -40]], [0xe6eeff, 0.45, [-25, -15, -30]]].forEach(([c, i, p]) => { const l = new THREE.DirectionalLight(c, i); l.position.set(...p); scene.add(l); });
+scene.add(new THREE.HemisphereLight(0xffffff, 0x9aa6ad, 0.55));
+const piece = new THREE.Group(); scene.add(piece);
+const metalMat = new THREE.MeshPhysicalMaterial({ color: 0xE2B96C, metalness: 1, roughness: 0.1, clearcoat: 0.5, clearcoatRoughness: 0.15, side: THREE.DoubleSide });
+const gemMat = new THREE.MeshPhysicalMaterial({ color: '#fff', metalness: 0.55, roughness: 0.02, clearcoat: 1, clearcoatRoughness: 0, iridescence: 0.35, envMapIntensity: 1.9, flatShading: true, side: THREE.DoubleSide });
+function resize() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(stage);
+
+// ---------- build ----------
+let dims = {}, firstFit = true;
+function stoneGeo(O, gh, cr, pv) {
+ const K = O.length, mid = i => [(O[i][0] + O[(i + 1) % K][0]) / 2, (O[i][1] + O[(i + 1) % K][1]) / 2];
+ const R0 = O.map(p => [p[0] * .56, p[1] * .56, gh + cr]), R1 = O.map((p, i) => { const m = mid(i); return [m[0] * .86, m[1] * .86, gh + cr * .42]; });
+ const R2 = O.map(p => [p[0], p[1], gh]), R3 = O.map(p => [p[0], p[1], -gh]), R4 = O.map((p, i) => { const m = mid(i); return [m[0] * .5, m[1] * .5, -gh - pv * .5]; });
+ const top = [0, 0, gh + cr], cul = [0, 0, -gh - pv], v = [], t = (a, b, c) => v.push(...a, ...b, ...c);
+ for (let i = 0; i < K; i++) { const j = (i + 1) % K;
+  t(top, R0[i], R0[j]); t(R0[i], R1[i], R0[j]); t(R0[j], R1[i], R1[j]); t(R1[i], R2[j], R1[j]); t(R1[i], R2[i], R2[j]);
+  t(R2[i], R3[i], R3[j]); t(R2[i], R3[j], R2[j]); t(R3[i], R4[i], R3[j]); t(R3[j], R4[i], R4[j]); t(R4[i], cul, R4[j]); }
+ const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.computeVertexNormals(); return g; }
+
+function build() {
+ piece.clear();
+ const W = P.shape === 'round' ? P.size : P.size / P.ratio, L = P.size, Wm = Math.min(W, L);
+ const gh = 0.015 * Wm, cr = 0.16 * Wm, pv = 0.43 * Wm;
+ const base = rot(outline(P.shape, L, W, P.corner), P.turn);
+ // stone
+ const SO = resample(base, P.shape === 'round' || P.shape === 'oval' ? 32 : 40);
+ const st = SBY[P.stone] || SBY.apr; gemMat.color.set(st[3]); const isDia = ['apr', 'wtop'].includes(P.stone);
+ gemMat.metalness = isDia ? 0.7 : 0.5; gemMat.iridescence = isDia ? 0.7 : 0.3;
+ piece.add(new THREE.Mesh(stoneGeo(SO, gh, cr, pv), gemMat));
+ const A = Math.abs(area(base)), stoneVol = A * 2 * gh + cr / 3 * (A + A * .3136 + A * .56) + A * pv / 3;
+ // bezel: one cross section swept along the girdle
+ const zt = gh + cr * P.top, zb = -(gh + pv * P.bot), H = zt - zb;
+ const dOut = t => P.wall + P.face * (1 - ss(t / 0.45)) + P.puff * Math.sin(Math.PI * Math.min(1, Math.max(0, t)));
+ const prof = inset => { const hug = z => z <= gh ? 0 : -P.grip * inset * Math.min(1, (z - gh) / cr), pts = [], zg = Math.min(gh, zt - 0.01);
+  pts.push([0, zb], [0, (zb + zg) / 2], [0, zg]); for (let k = 1; k <= 3; k++) { const z = zg + (zt - zg) * k / 3; pts.push([hug(z), z]); }
+  const dIn = hug(zt), AR = 7;
+  const rt = Math.max(0.015, P.round * Math.min(dOut(0) - dIn, H * 0.48) * 0.98), dT = dOut(rt / H);
+  for (let k = 0; k <= AR; k++) { const a = Math.PI / 2 * (1 - k / AR); pts.push([dT - rt + rt * Math.cos(a), zt - rt + rt * Math.sin(a)]); }
+  const rb = Math.max(0.015, P.round * Math.min(dOut(1), H * 0.48) * 0.98), dB = dOut(1 - rb / H), Wn = 12;
+  for (let k = 1; k < Wn; k++) { const z = (zt - rt) - ((zt - rt) - (zb + rb)) * k / Wn; pts.push([dOut((zt - z) / H), z]); }
+  for (let k = 0; k <= AR; k++) { const a = -Math.PI / 2 * k / AR; pts.push([dB - rb + rb * Math.cos(a), zb + rb + rb * Math.sin(a)]); }
+  pts.push([(dB - rb) * 0.5, zb]); return pts; };
+ const BO = resample(base, 160), BN = normals(BO), N = BO.length;
+ const insets = BO.map((p, i) => Math.max(0, 0.44 * (p[0] * BN[i][0] + p[1] * BN[i][1])));
+ const profs = insets.map(prof), M = profs[0].length, pos = [], idx = [];
+ for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) { const [d, z] = profs[i][j]; pos.push(BO[i][0] + BN[i][0] * d, BO[i][1] + BN[i][1] * d, z); }
+ for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) { const a = i * M + j, b = ((i + 1) % N) * M + j, c = ((i + 1) % N) * M + (j + 1) % M, d = i * M + (j + 1) % M; idx.push(a, b, c, a, c, d); }
+ const bg = new THREE.BufferGeometry(); bg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); bg.setIndex(idx); bg.computeVertexNormals();
+ piece.add(new THREE.Mesh(bg, metalMat));
+ // metal volume: section area times the girdle length, plus the extra length further out (Pappus)
+ const pm = prof(insets.reduce((s, x) => s + x, 0) / N); let pA = 0, pMd = 0;
+ for (let i = 0; i < pm.length; i++) { const [d1, z1] = pm[i], [d2, z2] = pm[(i + 1) % pm.length], c = d1 * z2 - d2 * z1; pA += c / 2; pMd += (d1 + d2) * c / 6; }
+ if (pA < 0) { pA = -pA; pMd = -pMd; } let metalVol = pA * perim(BO) + 2 * Math.PI * pMd;
+ // closed back
+ if (P.back === 'closed') { const ob = BO.map((p, i) => new THREE.Vector2(p[0] + BN[i][0] * dOut(1) * 0.98, p[1] + BN[i][1] * dOut(1) * 0.98)), sh = new THREE.Shape(ob), T = 0.25;
+  const eg = new THREE.ExtrudeGeometry(sh, { depth: T, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.06, bevelSegments: 3, curveSegments: 4 }); eg.translate(0, 0, zb - T + 0.02); eg.computeVertexNormals();
+  piece.add(new THREE.Mesh(eg, metalMat)); metalVol += Math.abs(area(ob.map(v => [v.x, v.y]))) * T; }
+ // jump rings
+ const rings = [[90 - P.tAt, P.tID, P.tW]]; if (P.style === 'double') rings.push([-90 + P.bAt, P.bID, P.bW]);
+ const zMid = (zt + zb) / 2;
+ for (const [ang, id, w] of rings) { const u = [Math.cos(ang * Math.PI / 180), Math.sin(ang * Math.PI / 180)];
+  let best = 0, bs = -1e9; BO.forEach((p, i) => { const d = dOut(0.5), q = [p[0] + BN[i][0] * d, p[1] + BN[i][1] * d], s = q[0] * u[0] + q[1] * u[1] - 0.05 * Math.abs(q[0] * u[1] - q[1] * u[0]); if (s > bs) { bs = s; best = i; } });
+  const d = dOut(0.5), q = [BO[best][0] + BN[best][0] * d, BO[best][1] + BN[best][1] * d], R = id / 2 + w / 2, off = R + w / 2 - P.fuse * w;
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(R, w / 2, 24, 72), metalMat); ring.position.set(q[0] + u[0] * off, q[1] + u[1] * off, zMid);
+  if (P.facing === 'turned') ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(u[1], -u[0], 0).normalize());
+  piece.add(ring); metalVol += 2 * Math.PI * Math.PI * R * (w / 2) ** 2 * (1 - P.fuse * 0.3); }
+ // measurements
+ piece.rotation.set(0, 0, 0); piece.updateMatrixWorld(true);
+ const box = new THREE.Box3().setFromObject(piece), bezBox = new THREE.Box3().setFromBufferAttribute(bg.attributes.position);
+ dims = { box, metal: metalVol * METAL[P.metal][1] / 1000, ct: stoneVol * st[4] / 1000 / 0.2 };
+ const f = x => x.toFixed(1);
+ $('rStone').textContent = P.shape === 'round' ? f(L) + ' mm' : f(L) + ' × ' + f(W);
+ $('rBezel').textContent = f(bezBox.max.y - bezBox.min.y) + ' × ' + f(bezBox.max.x - bezBox.min.x);
+ $('rLen').textContent = f(box.max.y - box.min.y) + ' mm'; $('rDepth').textContent = f(box.max.z - box.min.z) + ' mm';
+ $('rMetal').textContent = dims.metal.toFixed(2) + ' g'; $('rCt').textContent = (dims.ct < 0.1 ? dims.ct.toFixed(3) : dims.ct.toFixed(2)) + ' ct';
+ $('tag').textContent = `${SBY[P.stone][2]} · ${SHAPES.find(s => s[0] === P.shape)[1]} ${f(L)} mm · ${P.style === 'double' ? 'double ring' : 'dangle'}`;
+ const c = new THREE.Vector3(); box.getCenter(c); piece.position.set(-c.x, -c.y, -c.z);
+ if (firstFit) { setView(curView); firstFit = false; }
+}
+function setMetal() { metalMat.color.setHex(METAL[P.metal][0]); const [r, cc] = FINISH[P.finish]; metalMat.roughness = r; metalMat.clearcoat = cc; }
+
+// ---------- views ----------
+let curView = 'q', swing = false;
+function setView(v) { curView = v; const s = dims.box ? new THREE.Vector3() : null; if (s) dims.box.getSize(s); const m = s ? Math.max(s.x, s.y, s.z * 0.8) : 6;
+ const d = m / (2 * Math.tan(15 * Math.PI / 180)) * (camera.aspect < 1 ? 1.25 / camera.aspect ** 0.5 : 1.25);
+ const dir = { q: [0.5, 0.25, 0.83], f: [0, 0, 1], s: [1, 0, 0.001], t: [0, 1, 0.001] }[v]; const l = Math.hypot(...dir);
+ camera.position.set(dir[0] / l * d, dir[1] / l * d, dir[2] / l * d); controls.target.set(0, 0, 0); controls.update();
+ document.querySelectorAll('#views button[data-v]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v))); }
+document.querySelectorAll('#views button[data-v]').forEach(b => b.onclick = () => setView(b.dataset.v));
+$('swingB').onclick = () => { swing = !swing; $('swingB').setAttribute('aria-pressed', String(swing)); if (!swing) piece.rotation.set(0, 0, 0); };
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => { if (swing) { const t = clock.getElapsedTime(); piece.rotation.y = Math.sin(t * 1.1) * 1.3; piece.rotation.x = Math.sin(t * 0.7) * 0.12; } controls.update(); renderer.render(scene, camera); });
+
+// ---------- controls ----------
+let raf = 0; const redo = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { build(); save(); }); };
+const save = () => { try { history.replaceState(null, '', '#' + encodeURIComponent(JSON.stringify(P))); } catch (e) {} };
+for (const k of RANGES) { const r = $(k), n = $(k + 'N');
+ r.oninput = () => { P[k] = +r.value; n.value = +(+r.value).toFixed(2); after(k); };
+ n.onchange = () => { let v = +n.value; if (!isFinite(v)) return; v = Math.min(+r.max, Math.max(+r.min, v)); P[k] = v; r.value = v; n.value = v; after(k); }; }
+function after(k) { if (k === 'size') syncChips(); redo(); }
+function segs(id, key, cb) { const el = $(id); el.querySelectorAll('button').forEach(b => b.onclick = () => { P[key] = b.dataset.v; sync(); if (cb) cb(); redo(); }); }
+segs('styleSeg', 'style'); segs('styleSeg2', 'style'); segs('faceSeg', 'facing'); segs('backSeg', 'back'); segs('metalSeg', 'metal', setMetal); segs('finSeg', 'finish', setMetal);
+const shapeSvg = s => { const o = outline(s, s === 'round' || s === 'square' || s === 'cushion' ? 10 : 12, s === 'round' || s === 'square' || s === 'cushion' ? 10 : 12 / RATIO0[s], 0.2); let m = 0; o.forEach(p => m = Math.max(m, Math.abs(p[0]), Math.abs(p[1])));
+ return `<svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M${o.filter((p, i) => i % 4 === 0).map(p => (p[0] / m * 10).toFixed(2) + ' ' + (-p[1] / m * 10).toFixed(2)).join('L')}Z" fill="#E4EEF3" stroke="#3E6E8E" stroke-width="1.4"/></svg>`; };
+$('shapes').innerHTML = SHAPES.map(([k, n]) => `<button type="button" data-v="${k}">${shapeSvg(k)}${n}</button>`).join('');
+$('shapes').querySelectorAll('button').forEach(b => b.onclick = () => { P.shape = b.dataset.v; P.ratio = RATIO0[P.shape]; sync(); redo(); });
+const SIZES = [2, 2.5, 3, 3.5, 4, 5, 6, 8];
+$('sizes').innerHTML = SIZES.map(s => `<button type="button" data-v="${s}">${s} mm</button>`).join('');
+$('sizes').querySelectorAll('button').forEach(b => b.onclick = () => { P.size = +b.dataset.v; sync(); redo(); });
+function syncChips() { $('sizes').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(Math.abs(+b.dataset.v - P.size) < 0.01))); }
+$('stones').innerHTML = STONES.map(([k, m, n, c]) => `<button type="button" data-v="${k}" title="${n}"><span class="sw" style="background:${c}"></span><small>${m || n.split(' ')[0]}<br>${m ? n.split(' ')[0] : ''}</small></button>`).join('');
+$('stones').querySelectorAll('button').forEach(b => b.onclick = () => { P.stone = b.dataset.v; sync(); redo(); });
+const PRE = { thin: { wall: 0.25, face: 0, round: 0.35, puff: 0, top: 1, bot: 1, grip: 0.15 }, round: { wall: 0.4, face: 0, round: 1, puff: 0.1, top: 1, bot: 1, grip: 0.25 },
+ flat: { wall: 0.3, face: 0.8, round: 0.25, puff: 0, top: 1, bot: 1, grip: 0.2 }, puffy: { wall: 0.35, face: 0.2, round: 1, puff: 0.45, top: 1.05, bot: 0.9, grip: 0.3 } };
+$('bezPre').querySelectorAll('button').forEach(b => b.onclick = () => { Object.assign(P, PRE[b.dataset.v]); sync(); redo(); });
+$('matchB').onclick = () => { P.bID = P.tID; P.bW = P.tW; sync(); redo(); };
+$('resetB').onclick = () => { P = { ...DEF }; setMetal(); sync(); firstFit = true; redo(); };
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', String(x === b))); document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + b.dataset.tab)); });
+function sync() {
+ for (const k of RANGES) { $(k).value = P[k]; $(k + 'N').value = +(+P[k]).toFixed(2); }
+ const press = (id, v) => $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === String(v))));
+ press('styleSeg', P.style); press('styleSeg2', P.style); press('faceSeg', P.facing); press('backSeg', P.back); press('metalSeg', P.metal); press('finSeg', P.finish); press('shapes', P.shape); press('stones', P.stone);
+ syncChips(); $('ratioRow').classList.toggle('off', P.shape === 'round'); $('cornerRow').classList.toggle('off', ['round', 'oval'].includes(P.shape));
+ const dbl = P.style === 'double'; ['bH', 'bIDRow', 'bWRow', 'bAtRow', 'matchLine'].forEach(i => $(i).classList.toggle('off', !dbl)); $('bH').style.opacity = dbl ? 1 : 0.35; }
+
+// ---------- series (kept in this browser) ----------
+const SKEY = 'stoneLabSeries';
+const getS = () => { try { return JSON.parse(localStorage.getItem(SKEY) || '[]'); } catch (e) { return []; } };
+const putS = a => { try { localStorage.setItem(SKEY, JSON.stringify(a)); } catch (e) {} };
+function nameOf(p) { return `${SBY[p.stone][2]} ${SHAPES.find(s => s[0] === p.shape)[1].toLowerCase()} ${p.size} mm${p.style === 'double' ? ' · double' : ''}`; }
+function thumb() { const was = piece.rotation.y; piece.rotation.set(0, 0, 0); renderer.render(scene, camera); const src = renderer.domElement, c = document.createElement('canvas'), s = Math.min(src.width, src.height); c.width = c.height = 180;
+ const x = c.getContext('2d'); x.fillStyle = '#EAF0F3'; x.fillRect(0, 0, 180, 180); x.drawImage(src, (src.width - s) / 2, (src.height - s) / 2, s, s, 0, 0, 180, 180); piece.rotation.y = was; return c.toDataURL('image/jpeg', 0.8); }
+function drawS() { const a = getS(); $('series').innerHTML = a.length ? a.map((it, i) => `<div class="card" data-i="${i}"><img alt="" src="${it.img}"><span>${it.name}</span><button class="x" type="button" data-x="${i}" aria-label="Remove">×</button></div>`).join('') : '<p class="empty">Nothing saved yet. Build a stone and tap Add to series.</p>';
+ $('series').querySelectorAll('.card').forEach(c => c.onclick = e => { const a2 = getS(); if (e.target.dataset.x != null) { a2.splice(+e.target.dataset.x, 1); putS(a2); drawS(); return; } P = { ...DEF, ...a2[+c.dataset.i].p }; setMetal(); sync(); redo(); }); }
+$('saveB').onclick = () => { const a = getS(); a.push({ p: { ...P }, name: nameOf(P), img: thumb() }); putS(a); drawS(); document.querySelector('.tabs button[data-tab="series"]').click(); };
+
+setMetal(); sync(); resize(); build(); drawS();
+</script>
+</body>
+</html>

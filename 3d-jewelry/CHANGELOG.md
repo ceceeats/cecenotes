@@ -40,3 +40,16 @@
 ## v24
 - Turned 90° rings now fuse as smoothly as front-facing ones: the edge rises into a small round knuckle under the ring (cast the same way as the front loop), and the 3D fillet follows the real surface (relief, texture, bend) and stays only where ring meets metal, so no web between the ring's legs, no seam and no torn edges.
 - v23 stays live as it was.
+
+## v25
+- New Stones button next to the modes: opens Stone Lab (/3d-jewelry/stones/), a birthstone bezel builder.
+- Everything else as v24. v24 stays live as it was.
+
+# Stone Lab (/3d-jewelry/stones/vN/)
+
+## Stone Lab v1
+- One faceted stone in a bezel: round, oval, square, cushion, diamond (on point), marquise, pear. Sizes 2 to 8 mm chips plus any size, long : wide, corners, turn the stone.
+- Bezel: wall, flat face (a wide flat front frame), roundness, puff, top (1 = flush with the table), bottom (1 = flush with the tip), grip over the crown, open or closed back, quick presets.
+- Rings: Dangle (one ring on top) or Double ring (top and bottom). Opening, wire and position for each ring, rings turned 90° or front facing, how far they fuse in.
+- 12 birthstones by month plus white topaz, pink CZ, champagne, smoky. Metals 14k, 18k, rose, white, 925; polish, satin, matte. Live size, depth, metal weight and stone carat.
+- Swing view, Front, Side, Top. Series tab saves each stone with a picture on this device. The link in the address bar keeps the exact design.
