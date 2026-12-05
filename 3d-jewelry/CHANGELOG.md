@@ -45,6 +45,13 @@
 - New Stones button next to the modes: opens Stone Lab (/3d-jewelry/stones/), a birthstone bezel builder.
 - Everything else as v24. v24 stays live as it was.
 
+## v26
+- Stones is now a mode inside the lab (5th button after Catalogue), with the lab's own look, colours and every tool: Ring tab (drop ring fused like every piece, opening, wire, front or turned 90°, fits itself to the chain), chain, Depth (edge rounding, puff), metal, finish, mm grid, try-on, undo, export.
+- New Stone tab: shape (round, oval, square, cushion, diamond, marquise, pear), stone size, long : wide, corners, turn, 16 stone colours by month, bezel wall, grip, top and bottom flush, open or closed back, dangle or double ring with its own bottom ring size.
+- The bezel is the body with an open frame window; the stone sits in it flush with the top and the tip by default, and follows the outline if you move or stretch it on the grid.
+- Stones lives in /3d-jewelry/bezel/ on its own: delete the folder and the button disappears.
+- /3d-jewelry/stones/ now opens this mode. Stone Lab v1 stays live at /3d-jewelry/stones/v1/.
+
 # Stone Lab (/3d-jewelry/stones/vN/)
 
 ## Stone Lab v1
