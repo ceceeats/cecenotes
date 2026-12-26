@@ -20,5 +20,5 @@ function show(p){cur=p;x.fillStyle='#fff';x.fillRect(0,0,1920,960);const C=S==1?
  for(let i=0;i<S;i++){const r=res[p*S+i];const d=r&&r.im?raw(r,C):new ImageData(C,C),A=new Uint8Array(C*C);for(let j=0;j<C*C;j++){A[j]=d.data[j*4+3];d.data[j*4+3]=255}al.push(A);x.putImageData(d,S==1?0:(i%4)*480,S==1?0:(i/4|0)*480)}
  for(let g=0;g<(S==1?1:2);g++){const d=new ImageData(C,C);for(let j=0;j<C*C;j++){for(let c=0;c<3;c++)d.data[j*4+c]=al[S==1?0:g*3+c][j];d.data[j*4+3]=255}x.putImageData(d,S==1?960:960+g*480,S==1?0:480)}}
 addEventListener('keydown',e=>{if(e.key=='n')show(cur+1)});
-let log=crossOriginIsolated+' '+navigator.hardwareConcurrency+'\n';for(let i=0;i<ids.length;i++){try{res[i]=await one(ids[i]);log+=res[i].meta+' '+res[i].box.slice(2)+'\n'}catch(e){res[i]={};log+=ids[i]+' ERR '+e+'\n'}o.textContent=log;}show(0);o.textContent=log+'ALLDONE';
+let log=crossOriginIsolated+' '+navigator.hardwareConcurrency+'\n';for(let i=0;i<ids.length;i++){try{res[i]=await one(ids[i]);log+=res[i].meta+' '+res[i].box.slice(2)+'\n'}catch(e){res[i]={};log+=ids[i]+' ERR '+e+'\n'}document.title=(i+1)+' of '+ids.length}show(0);o.textContent=log+'ALLDONE';
 </script>
