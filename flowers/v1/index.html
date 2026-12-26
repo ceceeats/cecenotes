@@ -19,7 +19,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hero canvas{position:absolute;inset:0;width:100%;height:100%}
 #front{pointer-events:none}
 .back{position:absolute;z-index:3;top:calc(12px + env(safe-area-inset-top));left:16px;font:600 13px var(--s);color:var(--name);text-decoration:none;transition:color .9s;padding:9px 14px;background:var(--paper);border-radius:99px;box-shadow:0 0 0 1px var(--rule)}
-.word{position:absolute;z-index:1;left:0;right:0;top:50%;transform:translateY(-54%);margin:0;text-align:center;font:800 23.5vw/.84 var(--d);font-stretch:78%;letter-spacing:-.055em;color:var(--name);transition:color .9s;pointer-events:none;user-select:none}
+.word{position:absolute;z-index:1;left:0;right:0;top:50%;transform:translateY(-54%);margin:0;text-align:center;font:800 23.5vw/.84 var(--d);font-stretch:88%;letter-spacing:-.025em;color:var(--name);transition:color .9s;pointer-events:none;user-select:none}
 .now{position:absolute;z-index:3;left:16px;right:16px;bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .now button{font:600 13px/1 var(--s);background:var(--paper);color:var(--petal);border-radius:99px;padding:11px 15px;transition:color .9s;box-shadow:0 0 0 1px var(--rule)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
@@ -65,7 +65,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .bgs .sw.on{box-shadow:0 0 0 2px var(--paper),0 0 0 4.5px var(--name)}
 .bgs .rn{font:600 13px/1 var(--s);background:var(--paper);color:var(--petal);padding:10px 14px;border-radius:99px}
 .body{padding:16px 16px 34px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
-.nm{margin:0;font:800 var(--ns,58px)/.88 var(--d);font-stretch:78%;letter-spacing:-.05em;color:var(--name)}
+.nm{margin:0;font:800 var(--ns,58px)/.88 var(--d);font-stretch:88%;letter-spacing:-.025em;color:var(--name)}
 .lt{margin:7px 0 0;font:500 16px/1.25 var(--s);color:var(--petal)}
 .mean{margin:8px 0 0;font-size:16px;line-height:1.4}
 .body h3{margin:0 0 8px;font:700 18px/1 var(--d);font-stretch:88%;letter-spacing:-.02em;color:var(--third)}
@@ -201,7 +201,9 @@ function card(){const t=V.t,longest=Math.max(...F.name.split(' ').map(w=>w.lengt
  <dl class="facts"><dt>Job</dt><dd>${F.role}</dd><dt>Kinds</dt><dd>${F.forms.join(', ')}</dd><dt>This photo</dt><dd>${V.n}, ${ANG[V.a][0].toLowerCase()}</dd></dl>
  <div class="two">${wheel(t)}<div class="sws"><div><i style="background:${t.petal}"></i><b>${t.pale?'Heart':'Petal'}</b><em>${Math.round(t.base)}°</em></div><div><i style="background:${t.name}"></i><b>Its opposite</b><em>${Math.round(t.opp)}°</em></div><div><i style="background:${t.third}"></i><b>${t.own?'Its second colour':'A third away'}</b><em>${Math.round(t.t)}°</em></div><div><i style="background:${t.pop};box-shadow:0 0 0 1px rgba(60,40,20,.15)"></i><b>Backdrop</b><em>${cr(t.name,t.pop).toFixed(1)}:1</em></div></div></div></div>`;fitName()}
 function fitName(){const n=sheet.querySelector('.nm');if(!n)return;let z=parseFloat(getComputedStyle(n).fontSize);while(n.scrollWidth>n.clientWidth&&z>26)n.style.setProperty('--ns',--z+'px')}
-document.fonts&&document.fonts.ready.then(fitName);
+rw=innerWidth;size();
+function fitWord(){const w=document.querySelector('.word'),r=document.createRange();r.selectNodeContents(w);w.style.fontSize='100px';const k=r.getBoundingClientRect().width;w.style.fontSize=Math.min(W*.93/k*100,HH*.62)+'px'}
+fitWord();addEventListener('resize',fitWord);document.fonts&&document.fonts.ready.then(()=>{fitName();fitWord()});
 sheet.onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=FLOWERS.indexOf(F),n=FLOWERS.length;
  if(b.dataset.a==='x')history.state&&history.state.c?history.back():(history.replaceState(null,'',location.pathname),shut());
  else if(b.dataset.a==='n')open_(FLOWERS[(i+1)%n].id);else if(b.dataset.a==='p')open_(FLOWERS[(i+n-1)%n].id);
@@ -218,7 +220,7 @@ addEventListener('popstate',route);
  <div>${sw(`<circle cx="21" cy="24" r="17" fill="${t.petal}"/><circle cx="43" cy="24" r="17" fill="${t.name}" opacity=".92"/><circle cx="32" cy="43" r="17" fill="${t.third}" opacity=".92"/>`)}<p><b>Add a third.</b> The flower's own second colour, like a stem or a centre. If it is too close, step 120° round.</p></div>
  <div>${sw(`<rect x="2" y="2" width="60" height="60" rx="14" fill="${t.pop}"/><text x="32" y="43" text-anchor="middle" font-family="Bricolage Grotesque,Poppins,sans-serif" font-weight="800" font-size="32" fill="${t.name}">Aa</text>`)}<p><b>Check it reads.</b> Each ink is darkened until it is at least 4.5 to 1 against the paper and the backdrop.</p></div>`;
  $('cred').innerHTML=FLOWERS.flatMap(f=>f.v.map(v=>`<li>${f.name}, ${v.n}: <a href="https://commons.wikimedia.org/?curid=${v.i}" target="_blank" rel="noopener">${v.by}</a>, ${v.lic}</li>`)).join('')})();
-rw=innerWidth;size();draw();refill();requestAnimationFrame(loop);route();
+draw();refill();requestAnimationFrame(loop);route();
 </script>
 </body>
 </html>
