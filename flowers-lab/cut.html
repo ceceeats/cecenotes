@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><meta name=robots content=noindex><title>cut</title><style>body{margin:0;background:#fff}canvas{display:block}pre{font:9px monospace;margin:0}</style><canvas id=c width=1920 height=960></canvas><pre id=o>loading</pre><script type=module>
+<!doctype html><meta charset=utf-8><meta name=robots content=noindex><title>cut</title><style>body{margin:0;background:#fff;overflow:hidden}canvas{display:block}pre{font:9px monospace;white-space:pre-wrap;height:20px;overflow:hidden;margin:0}</style><canvas id=c width=1520 height=760></canvas><pre id=o>loading</pre><script type=module>
 // ids=pageid[:x0,y0,x1,y1 as % crop],... ; press n for the next one
 import {removeBackground} from 'https://esm.sh/@imgly/background-removal@1.5.5';
 const q=new URLSearchParams(location.search),ids=q.get('ids').split(';'),x=c.getContext('2d'),res=[];let cur=-1;
@@ -14,11 +14,11 @@ async function one(s){const [id,cr]=s.split(':');
  const im=await createImageBitmap(r),t2=new OffscreenCanvas(im.width,im.height),y=t2.getContext('2d');y.drawImage(im,0,0);
  const D=y.getImageData(0,0,im.width,im.height).data;let X0=1e9,Y0=1e9,X1=0,Y1=0;for(let v=0;v<im.height;v++)for(let u=0;u<im.width;u++)if(D[(v*im.width+u)*4+3]>40){if(u<X0)X0=u;if(u>X1)X1=u;if(v<Y0)Y0=v;if(v>Y1)Y1=v}
  return{im,box:[X0,Y0,X1-X0+1,Y1-Y0+1],meta}}
-const S=+(q.get('s')||1);
+const seq=[],HS=[];for(let i=0;i<ids.length;i++)if(ids[i].endsWith('*')){HS.push(i);ids[i]=ids[i].slice(0,-1)}for(let i=0;i<ids.length;i+=6)seq.push([6,i]);for(const i of HS)seq.push([1,i]);
 function raw(r,C){const [a,b,w,h]=r.box,k=Math.min((C-4)/w,(C-4)/h),t=new OffscreenCanvas(C,C),y=t.getContext('2d');y.imageSmoothingQuality='high';y.drawImage(r.im,a,b,w,h,2,2,w*k,h*k);return y.getImageData(0,0,C,C)}
-function show(p){cur=p;x.fillStyle='#fff';x.fillRect(0,0,1920,960);const C=S==1?960:480,al=[];
- for(let i=0;i<S;i++){const r=res[p*S+i];const d=r&&r.im?raw(r,C):new ImageData(C,C),A=new Uint8Array(C*C);for(let j=0;j<C*C;j++){A[j]=d.data[j*4+3];d.data[j*4+3]=255}al.push(A);x.putImageData(d,S==1?0:(i%4)*480,S==1?0:(i/4|0)*480)}
- for(let g=0;g<(S==1?1:2);g++){const d=new ImageData(C,C);for(let j=0;j<C*C;j++){for(let c=0;c<3;c++)d.data[j*4+c]=al[S==1?0:g*3+c][j];d.data[j*4+3]=255}x.putImageData(d,S==1?960:960+g*480,S==1?0:480)}}
+function show(p){cur=p;const [S,B]=seq[p]||[6,0];x.fillStyle='#fff';x.fillRect(0,0,1520,760);const C=S==1?760:380,al=[];
+ for(let i=0;i<S;i++){const r=res[B+i];const d=r&&r.im?raw(r,C):new ImageData(C,C),A=new Uint8Array(C*C);for(let j=0;j<C*C;j++){A[j]=d.data[j*4+3];d.data[j*4+3]=255}al.push(A);x.putImageData(d,S==1?0:(i%4)*380,S==1?0:(i/4|0)*380)}
+ for(let g=0;g<(S==1?1:2);g++){const d=new ImageData(C,C);for(let j=0;j<C*C;j++){for(let c=0;c<3;c++)d.data[j*4+c]=al[S==1?0:g*3+c][j];d.data[j*4+3]=255}x.putImageData(d,S==1?760:760+g*380,S==1?0:380)}}
 addEventListener('keydown',e=>{if(e.key=='n')show(cur+1)});
 let log=crossOriginIsolated+' '+navigator.hardwareConcurrency+'\n';for(let i=0;i<ids.length;i++){try{res[i]=await one(ids[i]);log+=res[i].meta+' '+res[i].box.slice(2)+'\n'}catch(e){res[i]={};log+=ids[i]+' ERR '+e+'\n'}document.title=(i+1)+' of '+ids.length}show(0);o.textContent=log+'ALLDONE';
 </script>
