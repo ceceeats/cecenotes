@@ -4,8 +4,7 @@ import {removeBackground} from 'https://esm.sh/@imgly/background-removal@1.5.5';
 const q=new URLSearchParams(location.search),ids=q.get('ids').split(';'),x=c.getContext('2d'),res=[];let cur=-1;
 const o=document.getElementById('o');
 async function one(s){const [id,cr]=s.split(':');
- const j=await(await fetch('https://commons.wikimedia.org/w/api.php?origin=*&action=query&format=json&pageids='+id+'&prop=imageinfo&iiprop=url|extmetadata&iiextmetadatafilter=Artist|LicenseShortName|LicenseUrl&iiurlwidth=1920')).json();
- const p=j.query.pages[id],ii=p.imageinfo[0],d=document.createElement('div');d.innerHTML=(ii.extmetadata.Artist||{}).value||'';
+ const j=META; const p=j.query.pages[id],ii=p.imageinfo[0],d=document.createElement('div');d.innerHTML=(ii.extmetadata.Artist||{}).value||'';
  const meta=[id,p.title,d.textContent.trim().replace(/\s+/g,' ').slice(0,60),(ii.extmetadata.LicenseShortName||{}).value].join(' ~ ');
  const b=await (async()=>{for(let n=0;n<8;n++){try{const z=await fetch(ii.thumburl||ii.url);if(z.ok)return await createImageBitmap(await z.blob())}catch(e){}await new Promise(f=>setTimeout(f,1500+n*1500))}throw 'photo'})();
  let [a,e,f,g]=(cr||'0,0,100,100').split(',').map(v=>v/100);const w=(f-a)*b.width,h=(g-e)*b.height,k=Math.min(1,1600/Math.max(w,h));
@@ -17,5 +16,6 @@ async function one(s){const [id,cr]=s.split(':');
 function show(p){cur=p;x.fillStyle='#000';x.fillRect(0,0,1520,760);for(let g=0;g<2;g++){const r=res[p*2+g];if(!r||!r.im)continue;const [a,b,w,h]=r.box,C=760,k=Math.min((C-4)/w,(C-4)/h,1.6),t=new OffscreenCanvas(C,C),y=t.getContext('2d');y.imageSmoothingQuality='high';y.drawImage(r.im,a,b,w,h,2,2,w*k,h*k);const d=y.getImageData(0,0,C,C),q=d.data;
  for(let j=0;j<q.length;j+=4){const m=Math.round(q[j+3]/255*31);if(!m){q[j]=q[j+1]=q[j+2]=0}q[j]=q[j]&252|m>>3;q[j+1]=q[j+1]&254|m>>2&1;q[j+2]=q[j+2]&252|m&3;q[j+3]=255}x.putImageData(d,g*760,0)}o.textContent=(p+1)+' / '+Math.ceil(ids.length/2)+' '+[0,1].map(g=>ids[p*2+g]).join(' | ')}
 addEventListener('keydown',e=>{if(e.key=='n')show(cur+1)});
+const META={query:{pages:{}}};for(let n=0;n<12&&!Object.keys(META.query.pages).length;n++){try{const j=await(await fetch('https://commons.wikimedia.org/w/api.php?origin=*&action=query&format=json&pageids='+ids.map(x=>x.split(':')[0]).join('|')+'&prop=imageinfo&iiprop=url|extmetadata&iiextmetadatafilter=Artist|LicenseShortName|LicenseUrl&iiurlwidth=1920')).json();META.query.pages=j.query.pages}catch(e){o.textContent='waiting '+n;await new Promise(f=>setTimeout(f,20000))}}
 let log=crossOriginIsolated+' '+navigator.hardwareConcurrency+'\n';for(let i=0;i<ids.length;i++){try{res[i]=await one(ids[i]);log+=res[i].meta+' '+res[i].box.slice(2)+'\n'}catch(e){res[i]={};log+=ids[i]+' ERR '+e+'\n'}document.title=(i+1)+' of '+ids.length}show(0);o.textContent=log+'ALLDONE';
 </script>
