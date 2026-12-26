@@ -46,6 +46,7 @@ a{color:inherit}
 .tile .pic::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--gl) 1px,transparent 1px),linear-gradient(90deg,var(--gl) 1px,transparent 1px);background-size:25% 25%;opacity:.9}
 .tile .pic .no{position:absolute;font:400 9px var(--mono);color:var(--gn);opacity:.9}
 .tile .pic svg.obj{position:absolute;left:50%;top:50%;width:46%;height:46%;transform:translate(-50%,-50%);transition:transform .35s ease}
+.tile .pic svg.obj{overflow:visible}
 .tile:hover .pic svg.obj{transform:translate(-50%,-50%) rotate(-6deg) scale(1.06)}
 .tile .pic .name{position:absolute;left:12px;right:12px;bottom:10px;font:500 clamp(24px,2.5vw,32px)/.9 var(--sans);text-transform:uppercase;color:var(--nc);letter-spacing:-.04em;overflow-wrap:anywhere}
 @media (min-width:1000px){.tile .pic .name{font-size:clamp(17px,1.75vw,23px)}}
@@ -56,7 +57,7 @@ a{color:inherit}
 .tile .links{display:flex;flex-wrap:wrap;gap:5px;padding-left:24px}
 .tile .links span{font:400 10px var(--mono);color:var(--cobalt);border:1px solid var(--sky);border-radius:999px;padding:3px 8px;background:#fff}
 .tile.soon .pic{opacity:.92}.tile.soon .pic .st{background:rgba(255,255,255,.85)}
-@media (min-width:1000px){.tiles{grid-template-columns:repeat(5,1fr)}}
+@media (min-width:1000px){.tiles{grid-template-columns:repeat(3,1fr)}.tile .pic{aspect-ratio:3/2}.tile .pic svg.obj{width:40%;height:56%}}
 /* graph on the specimen grid */
 .graph{position:relative;background:var(--paper);border:1px solid var(--rule);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:calc(100%/12) calc(100%/5)}
 .graph svg{display:block;width:100%;height:auto}
@@ -91,7 +92,7 @@ a{color:inherit}
       <p class="serif">Each project links to the ones it grew out of. Nothing is finished; it is a working archive, kept in the open for myself and the people I build with.</p>
     </div>
     <p class="tag">Notes, projects and <em>the threads between them.</em></p>
-    <span class="tri t1"></span><span class="tri t2"></span><span class="br b2">{05}</span>
+    <span class="tri t1"></span><span class="tri t2"></span><span class="br b2">{06}</span>
   </div>
 </section>
 
@@ -110,6 +111,7 @@ a{color:inherit}
 <script>
 // To add a project: one line. c1 = tile colour, gl = grid lines, gn = grid numbers, nc = name colour, obj = the drawn object.
 const OBJ = {
+  flower: '<image href="/flowers/img/41380341-s.webp" x="-28" y="-34" width="156" height="156"/>',
   vial: '<g fill="none" stroke="currentColor" stroke-width="2.2"><rect x="34" y="18" width="32" height="12" rx="3"/><path d="M38 30v52a8 8 0 0 0 8 8h8a8 8 0 0 0 8-8V30"/><path d="M38 58h24" opacity=".6"/></g>',
   tag: '<g fill="none" stroke="currentColor" stroke-width="2.2"><path d="M50 92C34 80 18 64 17 43C16 27 27 17 38 18C45 19 49 26 50 36C51 26 56 18 63 17C75 17 85 27 84 43C83 64 66 80 50 92Z"/><ellipse cx="50" cy="12" rx="5" ry="8"/></g>',
   cube: '<g fill="none" stroke="currentColor" stroke-width="2.2"><path d="M50 10L86 30V70L50 90L14 70V30Z"/><path d="M14 30L50 50L86 30M50 50V90"/></g>',
@@ -120,6 +122,7 @@ const NOTES = [
   { id: 'bare-signals', title: 'Bare Signals', url: 'https://baresignals.co', status: 'live', note: 'Peptide and compound library, guides and cases.', links: ['3d-jewelry'], obj: 'vial', c1: '#4F5BD5', gl: 'rgba(255,255,255,.18)', gn: '#DCE0FF', nc: '#FFFFFF', oc: '#FFFFFF' },
   { id: 'bare-stories', title: 'Bare Stories', url: '/bare-stories/', status: 'draft', note: 'Jewelry brand site. Engraved gold and silver, made in Bali.', links: ['3d-jewelry', 'laser-machine', 'moodboard'], obj: 'tag', c1: '#E8732A', gl: 'rgba(255,255,255,.2)', gn: '#FFE3CF', nc: '#FFFFFF', oc: '#FFF3D6' },
   { id: '3d-jewelry', title: '3D Jewelry', url: '/3d-jewelry/', status: 'draft', note: 'Pendant Lab. Charms, pendants and signets in 3D, chains and try-on.', links: ['bare-stories', 'laser-machine'], obj: 'cube', c1: '#E9B23C', gl: 'rgba(17,17,17,.1)', gn: '#7A5A12', nc: '#111111', oc: '#111111' },
+  { id: 'flowers', title: 'Flowers', url: '/flowers/', status: 'live', note: '45 florist flowers that rain. Varieties, best angles and a colour formula.', links: ['moodboard'], obj: 'flower', c1: '#BDEFF9', gl: 'rgba(14,110,107,.14)', gn: '#0B6A74', nc: '#0B5F69', oc: '#0B5F69' },
   { id: 'laser-machine', title: 'Laser Machines', url: null, status: 'soon', note: 'Study notes on engraving lasers, samples and settings.', links: ['bare-stories', '3d-jewelry'], obj: 'laser', c1: '#2E9A70', gl: 'rgba(255,255,255,.18)', gn: '#CFF0E1', nc: '#FFFFFF', oc: '#FFFFFF' },
   { id: 'moodboard', title: 'Moodboard', url: null, status: 'soon', note: 'Saved pictures and references, kept online.', links: ['bare-stories'], obj: 'frames', c1: '#EE9C8C', gl: 'rgba(17,17,17,.08)', gn: '#8E3F31', nc: '#111111', oc: '#111111' }
 ];
