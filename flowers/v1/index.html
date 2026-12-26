@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Flowers v1, 26 Dec 2026. Rain hero, traced photo cut-outs, colour formula. Pictures live in /flowers/img, facts in /flowers/v1/data.js -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Flowers · CC Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FDFCF9;--ink:#33312E;--soft:#6B6762;--rule:#ECE9E3;--name:#0E6E6B;--petal:#B3122B;--third:#5B6B1E;--pop:#D3F0EC;
+ --d:'Bricolage Grotesque','Poppins',system-ui,sans-serif;--s:'Instrument Sans',system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.45 var(--s)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--name);outline-offset:3px;border-radius:6px}
+.hero{position:relative;height:min(74svh,640px);overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+#front{pointer-events:none}
+.back{position:absolute;z-index:3;top:calc(12px + env(safe-area-inset-top));left:16px;font:600 13px var(--s);color:var(--name);text-decoration:none;transition:color .9s;padding:9px 14px;background:var(--paper);border-radius:99px;box-shadow:0 0 0 1px var(--rule)}
+.word{position:absolute;z-index:1;left:0;right:0;top:50%;transform:translateY(-54%);margin:0;text-align:center;font:800 23.5vw/.84 var(--d);font-stretch:78%;letter-spacing:-.055em;color:var(--name);transition:color .9s;pointer-events:none;user-select:none}
+.now{position:absolute;z-index:3;left:16px;right:16px;bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.now button{font:600 13px/1 var(--s);background:var(--paper);color:var(--petal);border-radius:99px;padding:11px 15px;transition:color .9s;box-shadow:0 0 0 1px var(--rule)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.bar{display:flex;gap:10px;align-items:center;padding:14px 0 6px}
+.bar input{flex:1;min-width:0;height:44px;border:0;border-bottom:2px solid var(--name);border-radius:0;background:none;font:400 17px var(--s);color:var(--ink);padding:0 2px;outline:0;transition:border-color .9s}
+.bar input::placeholder{color:var(--soft)}
+#count{font:600 13px var(--s);color:var(--petal);white-space:nowrap;transition:color .9s}
+.dots{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;padding:6px 0 10px}
+.dots button{display:flex;flex-direction:column;align-items:center;gap:5px;font:500 11.5px/1 var(--s);color:var(--soft);padding:6px 0}
+.dots i{width:26px;height:26px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(60,40,20,.12);transition:transform .2s}
+.dots .on{color:var(--ink);font-weight:600}.dots .on i{transform:scale(.72);box-shadow:0 0 0 4px var(--paper),0 0 0 6px var(--c2,var(--c))}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 6px;padding-bottom:34px}
+.f{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;flex:0 0 calc((100% - 12px)/3)}
+.f .p{position:relative;width:100%;aspect-ratio:1/1.06}
+.f img{position:absolute;inset:0 4%;width:92%;height:100%;object-fit:contain;transition:transform .45s cubic-bezier(.2,1.3,.4,1)}
+.f:hover img,.f:active img{transform:rotate(-5deg) scale(1.07)}
+.f b{font:700 16px/1.02 var(--d);font-stretch:84%;letter-spacing:-.02em;margin-top:7px;max-width:100%}
+.f span{font:500 12px/1.2 var(--s);margin-top:3px}
+.none{grid-column:1/-1;padding:30px 0;color:var(--soft)}
+.how{border-top:1px solid var(--rule);padding:24px 0 10px}
+.how h2,.cred h2{font:750 28px/1 var(--d);font-stretch:84%;letter-spacing:-.03em;margin:0 0 14px;color:var(--name);transition:color .9s}
+.steps{display:grid;gap:14px}
+.steps div{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center}
+.steps p{margin:0}.steps b{font-weight:600}
+.cred{border-top:1px solid var(--rule);padding:22px 0 60px;font-size:13px;color:var(--soft)}
+.cred summary{cursor:pointer;font:600 14px var(--s);color:var(--ink)}
+.cred ol{columns:1;padding:0;list-style:none;margin:12px 0 0}.cred li{break-inside:avoid;padding:3px 0;overflow-wrap:anywhere}.cred a{color:inherit}
+/* card */
+.sheet:focus{outline:0}
+.sheet{position:fixed;inset:0;z-index:20;background:var(--paper);overflow-y:auto;overscroll-behavior:contain;transform:translateY(102%);visibility:hidden;transition:transform .38s cubic-bezier(.2,.8,.2,1),visibility 0s .38s}
+.sheet.on{transform:none;visibility:visible;transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+.stage{position:relative;height:47svh;min-height:300px;max-height:470px;background:var(--stage,var(--pop));transition:background .45s;overflow:hidden}
+.stage .big{position:absolute;inset:52px 20px 50px;width:calc(100% - 40px);height:calc(100% - 102px);object-fit:contain}
+.stage .big.in{animation:drop .6s cubic-bezier(.2,1.25,.4,1)}
+@keyframes drop{from{transform:translateY(-70%) rotate(-14deg)}to{transform:none}}
+.top{position:absolute;z-index:2;top:calc(8px + env(safe-area-inset-top));left:10px;right:10px;display:flex;justify-content:space-between}
+.top div{display:flex;gap:6px}
+.ic{width:42px;height:42px;border-radius:50%;background:var(--paper);display:grid;place-items:center;color:var(--name)}
+.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.bgs{position:absolute;left:14px;right:14px;bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.bgs div{display:flex;gap:9px}
+.bgs .sw{width:30px;height:30px;border-radius:50%;box-shadow:0 0 0 2px var(--paper),0 0 0 3px rgba(60,40,20,.18)}
+.bgs .sw.on{box-shadow:0 0 0 2px var(--paper),0 0 0 4.5px var(--name)}
+.bgs .rn{font:600 13px/1 var(--s);background:var(--paper);color:var(--petal);padding:10px 14px;border-radius:99px}
+.body{padding:16px 16px 34px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.nm{margin:0;font:800 var(--ns,58px)/.88 var(--d);font-stretch:78%;letter-spacing:-.05em;color:var(--name)}
+.lt{margin:7px 0 0;font:500 16px/1.25 var(--s);color:var(--petal)}
+.mean{margin:8px 0 0;font-size:16px;line-height:1.4}
+.body h3{margin:0 0 8px;font:700 18px/1 var(--d);font-stretch:88%;letter-spacing:-.02em;color:var(--third)}
+.vars{display:flex;gap:6px;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}.vars::-webkit-scrollbar{display:none}
+.vars button{flex:0 0 96px;display:flex;flex-direction:column;align-items:center;text-align:center;font:500 12.5px/1.15 var(--s);color:var(--soft);gap:6px;padding:6px 2px}
+.vars img{width:84px;height:84px;object-fit:contain}
+.vars .on{color:var(--name);font-weight:600}.vars .on span{box-shadow:0 2px 0 var(--name)}
+.two{display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:center}
+.two p{margin:0}.two svg{width:112px;height:112px;display:block}
+.two .k{display:block;font:700 17px/1.05 var(--d);font-stretch:88%;color:var(--name);margin-bottom:4px}
+.sws{display:grid;gap:6px}
+.sws div{display:grid;grid-template-columns:20px 1fr auto;gap:9px;align-items:center;font-size:13.5px;line-height:1.2}
+.sws i{width:20px;height:20px;border-radius:50%}
+.sws b{font-weight:600}.sws em{font-style:normal;color:var(--soft);font-variant-numeric:tabular-nums}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}
+.facts dt{font-weight:600;color:var(--petal)}.facts dd{margin:0}
+@media (min-width:900px){
+ .hero{height:min(78vh,820px)}.word{font-size:min(23vw,360px)}
+ .wrap{padding:0 36px}.bar{padding:26px 0 8px;gap:20px}.bar input{height:54px;font-size:22px}#count{font-size:15px}
+ .dots{display:flex;gap:26px;padding:12px 0 22px}.dots i{width:34px;height:34px}.dots button{font-size:13px}
+ .grid{gap:38px 18px;padding-bottom:60px}.f{flex-basis:calc((100% - 72px)/5)}.f b{font-size:23px;margin-top:12px}.f span{font-size:14px}
+ .how{padding:40px 0 30px}.how h2,.cred h2{font-size:44px;margin-bottom:22px}.steps{grid-template-columns:repeat(4,1fr);gap:28px}.steps div{grid-template-columns:1fr;gap:14px;align-content:start}
+ .cred ol{columns:3;column-gap:30px}
+ .sheet.on{display:grid;grid-template-columns:52% 48%;overflow:hidden}
+ .stage{height:100vh;max-height:none}.stage .big{inset:90px 60px 90px;width:calc(100% - 120px);height:calc(100% - 180px)}
+ .stage .big.sm{inset:0;margin:auto;width:min(66%,460px);height:min(62%,460px)}
+ .top{left:24px;right:24px;top:22px}.bgs{left:28px;right:28px;bottom:26px}.bgs .sw{width:38px;height:38px}
+ .body{height:100vh;overflow-y:auto;padding:44px 52px 50px;gap:28px;align-content:start}
+ .lt{font-size:20px}.mean{font-size:20px}.body h3{font-size:22px}
+ .vars{flex-wrap:wrap;margin:0;padding:0;overflow:visible;gap:12px}.vars button{flex-basis:118px;font-size:14px}.vars img{width:106px;height:106px}
+ .two{grid-template-columns:150px 1fr;gap:26px;font-size:17px}.two svg{width:150px;height:150px}.two .k{font-size:22px}.sws div{font-size:16px}.facts{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="hero" id="hero">
+  <canvas id="rear" aria-label="Flowers falling like rain. Tap one to open it."></canvas>
+  <h1 class="word">Flowers</h1>
+  <canvas id="front" aria-hidden="true"></canvas>
+  <a class="back" href="/">CC Notes</a>
+  <div class="now"><button id="nowb"></button><button id="pour">Pour more</button></div>
+</header>
+<main class="wrap">
+  <div class="bar"><input id="q" type="search" placeholder="Find a flower" aria-label="Find a flower" autocomplete="off"><span id="count"></span></div>
+  <div class="dots" id="dots" role="group" aria-label="Pick a colour"></div>
+  <div class="grid" id="grid"></div>
+  <section class="how"><h2>How the colours are picked</h2><div class="steps" id="steps"></div></section>
+  <section class="cred"><details><summary>Photo credits</summary><p>Every flower is a real photo from Wikimedia Commons, cut out from its background, with small colour fixes on a few. The cut-outs keep the licence of the original.</p><ol id="cred"></ol></details></section>
+</main>
+<section class="sheet" id="sheet" tabindex="-1" role="dialog" aria-modal="true" aria-label="Flower"></section>
+<script src="/flowers/v1/data.js"></script>
+<script>
+/* ---------- colour formula ----------
+ 1 petal  = the strongest colour covering most of the flower (measured from the photo)
+ 2 name   = petal hue + 180° (its opposite)
+ 3 third  = the flower's own second colour if it is far enough away, else petal hue + 120°
+ every ink is darkened until it reaches 4.5:1 on the paper. Backdrop = the opposite hue, pale.     */
+const PAPER='#FDFCF9';
+const o2r=(L,C,h)=>{const a=C*Math.cos(h*Math.PI/180),b=C*Math.sin(h*Math.PI/180),l=(L+.3963377774*a+.2158037573*b)**3,m=(L-.1055613458*a-.0638541728*b)**3,s=(L-.0894841775*a-1.291485548*b)**3;
+ return[4.0767416621*l-3.3077115913*m+.2309699292*s,-1.2684380046*l+2.6097574011*m-.3413193965*s,-.0041960863*l-.7034186147*m+1.707614701*s]};
+const inG=c=>c.every(v=>v>-.0005&&v<1.0005),gm=v=>{v=Math.min(1,Math.max(0,v));return v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055};
+const hex=(L,C,h)=>{while(C>0&&!inG(o2r(L,C,h)))C-=.004;return'#'+o2r(L,Math.max(0,C),h).map(v=>Math.round(gm(v)*255).toString(16).padStart(2,'0')).join('')};
+const lum=x=>{const c=[1,3,5].map(i=>parseInt(x.substr(i,2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const cr=(a,b)=>{a=lum(a);b=lum(b);return(Math.max(a,b)+.05)/(Math.min(a,b)+.05)};
+const gap=(a,b)=>Math.abs((a-b+540)%360-180),H=h=>(h%360+360)%360;
+const ink=(h,bg)=>{for(let L=.66;L>.2;L-=.01){const x=hex(L,.2,h);if(cr(x,bg)>=4.5&&cr(x,PAPER)>=4.5)return x}return hex(.3,.1,h)};
+function theme(v){const[pl,pc,ph]=v.p,[sl,sc,sh]=v.s,pale=pc<.05,base=pale?sh:ph,opp=H(base+180);
+ let t=pale?H(base+120):sh,own=!pale&&sc>.04&&gap(sh,ph)>40&&gap(sh,opp)>30;if(!pale&&!own)t=H(base+120);
+ const pop=pale||pl>.86?hex(.86,.085,opp):hex(.925,.06,opp),bold=pale?hex(.76,.12,opp):hex(.83,.115,opp),same=hex(pale?.9:.94,pale?.075:.05,base);
+ return{base,opp,t,own,pale,pop,bold,same,name:ink(opp,pop),petal:ink(base,pop),third:ink(t,pop)}}
+const $=i=>document.getElementById(i),BY=Object.fromEntries(FLOWERS.map(f=>[f.id,f])),IM='/flowers/img/';
+for(const f of FLOWERS)for(const v of f.v){v.t=theme(v);v.f=f}
+const small=v=>IM+v.i+'-s.webp',big=v=>IM+v.i+'.webp';
+const ANG={face:['Face on','90°'],tilt:['Tilted','45°'],side:['From the side','0°']};
+const setT=(el,t)=>{for(const k of['name','petal','third','pop'])el.style.setProperty('--'+k,t[k])};
+/* ---------- families of colour ---------- */
+const FAM=[['all','All','conic-gradient(#e33,#f90,#fd3,#5b5,#48e,#a5e,#f6a,#e33)','#b06'],['red','Red','#D5202F'],['pink','Pink','#F27DAE'],['orange','Orange','#F58A3C'],['yellow','Yellow','#F9CB2E'],['white','White','#FFFFFF','#CFC8BC'],['green','Green','#9CC24A'],['blue','Blue','#4668D9'],['purple','Purple','#9A5BC4']];
+let fam='all',only=null;
+const pick=f=>fam==='all'?f.v[0]:f.v.find(v=>v.c===fam);
+$('dots').innerHTML=FAM.map(([k,n,c,c2])=>`<button data-k="${k}" style="--c:${c};${c2?'--c2:'+c2:''}" aria-pressed="false"><i></i>${n}</button>`).join('');
+$('dots').onclick=e=>{const b=e.target.closest('button');if(!b)return;fam=b.dataset.k;only=null;draw();refill()};
+function draw(){const q=$('q').value.trim().toLowerCase();for(const b of $('dots').children){const on=b.dataset.k===fam;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}
+ const L=FLOWERS.filter(f=>pick(f)&&(!q||(f.name+' '+f.latin+' '+f.forms.join(' ')+' '+f.v.map(v=>v.n).join(' ')).toLowerCase().includes(q)));
+ $('count').textContent=L.length+(L.length===1?' flower':' flowers');
+ $('grid').innerHTML=L.map(f=>{const v=pick(f),n=f.v.length;return`<button class="f" data-id="${f.id}" data-v="${f.v.indexOf(v)}"><span class="p"><img src="${small(v)}" alt="${f.name}, ${v.n}" loading="lazy" decoding="async"></span><b style="color:${v.t.name}">${f.name}</b><span style="color:${v.t.petal}">${n===1?v.n:n+' looks'}</span></button>`}).join('')||'<p class="none">Nothing by that name yet. Try a colour instead.</p>'}
+$('q').oninput=draw;$('grid').onclick=e=>{const b=e.target.closest('.f');if(b)open_(b.dataset.id,+b.dataset.v)};
+/* ---------- rain ---------- */
+const hero=$('hero'),cv=[$('rear'),$('front')],cx=cv.map(c=>c.getContext('2d')),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W=0,HH=0,D=1,drops=[],cache={},running=true,last=0;
+function size(){W=hero.clientWidth;HH=hero.clientHeight;D=Math.min(2,devicePixelRatio||1);cv.forEach(c=>{c.width=W*D;c.height=HH*D})}
+const load=v=>cache[v.i]||(cache[v.i]=(()=>{const m=new Image;m.decoding='async';m.src=small(v);return m})());
+let bag=[];
+function pool(){if(only)return only.v;return FLOWERS.flatMap(f=>f.v.filter(v=>fam==='all'||v.c===fam))}
+function next(){if(!bag.length)bag=pool().slice().sort(()=>Math.random()-.5);return bag.pop()}
+const rnd=(a,b)=>a+Math.random()*(b-a);
+let lane=0;
+function mk(first){const v=next(),z=Math.random(),wide=W>900,s=(wide?rnd(120,300):rnd(62,156))*(z>.72?1.12:.85),st=v.f.stem||v.a==='side';lane=(lane+.618034)%1;
+ return{v,z,s,x:lane*W,y:first?rnd(-HH*1.1,HH*.9):-s*rnd(.6,1.6),vy:(wide?62:48)*(.65+z*.95),sw:rnd(6,20),ph:rnd(0,6.28),r:st?rnd(-.3,.3):rnd(0,6.28),vr:st?0:rnd(-.5,.5),st,l:z>.8?1:0}}
+const many=()=>Math.round(W>900?W/30:W/10);
+function refill(){bag=[];const n=many(),fresh=!drops.length;drops=drops.slice(0,n);drops.forEach(d=>d.out=1);while(drops.length<n)drops.push(mk(fresh||still));turn()}
+function paint(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;cx.forEach(c=>{c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,W,HH)});
+ for(let i=0;i<drops.length;i++){const d=drops[i];if(!still){d.y+=d.vy*dt*(d.out?3.2:1);d.ph+=dt*.9;d.r+=d.vr*dt}
+  if(d.y>HH+d.s*.8){if(drops.length>many()+4){drops.splice(i--,1);continue}drops[i]=mk();continue}
+  const m=load(d.v);if(!m.complete||!m.naturalWidth)continue;const c=cx[d.l],k=d.s/Math.max(m.naturalWidth,m.naturalHeight)*(m.naturalHeight>m.naturalWidth*1.7?1.45:1);
+  c.save();c.translate(d.x+Math.sin(d.ph)*d.sw,d.y);c.rotate(d.st?d.r+Math.sin(d.ph)*.1:d.r);c.drawImage(m,-m.naturalWidth*k/2,-m.naturalHeight*k/2,m.naturalWidth*k,m.naturalHeight*k);c.restore()}}
+function loop(t){if(running)paint(t);if(!still)requestAnimationFrame(loop);else setTimeout(()=>paint(0),700)}
+$('rear').onclick=e=>{const r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;const d=drops.filter(d=>Math.hypot(d.x+Math.sin(d.ph)*d.sw-x,d.y-y)<d.s*.52).sort((a,b)=>b.l-a.l||b.z-a.z)[0];if(d)open_(d.v.f.id,d.v.f.v.indexOf(d.v))};
+$('pour').onclick=()=>{for(let i=0;i<many();i++){const d=mk();d.y-=Math.random()*HH*.9;d.vy*=1.7;drops.push(d)}if(still)paint(0)};
+let cur;function turn(){const vis=drops.filter(d=>!d.out&&d.y>0&&d.y<HH);const d=vis[Math.random()*vis.length|0];cur=d?d.v:(only?only.v[0]:pool()[0]);if(!cur)return;setT(document.documentElement,cur.t);$('nowb').textContent=only?only.name+' only. Back to the mix':cur.f.name+', '+cur.n.charAt(0).toLowerCase()+cur.n.slice(1)}
+$('nowb').onclick=()=>{if(only){only=null;refill()}else open_(cur.f.id,cur.f.v.indexOf(cur))};
+setInterval(()=>{if(running&&!sheet.classList.contains('on'))turn()},5200);
+new IntersectionObserver(e=>{running=e[0].isIntersecting}).observe(hero);
+let rw=0;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;size();refill()}});
+/* ---------- card ---------- */
+const sheet=$('sheet'),IC={x:'<path d="M5 5l14 14M19 5L5 19"/>',l:'<path d="M15 5l-7 7 7 7"/>',r:'<path d="M9 5l7 7-7 7"/>'},ic=(k,a,l)=>`<button class="ic" data-a="${a}" aria-label="${l}"><svg viewBox="0 0 24 24">${IC[k]}</svg></button>`;
+const pt=(cx,cy,r,a)=>[cx+r*Math.cos(a*Math.PI/180),cy-r*Math.sin(a*Math.PI/180)];
+function wheel(t){let s='';for(let i=0;i<48;i++){const a=i*7.5,[x1,y1]=pt(60,60,56,a),[x2,y2]=pt(60,60,56,a+8),[x3,y3]=pt(60,60,42,a+8),[x4,y4]=pt(60,60,42,a);s+=`<path d="M${x1} ${y1}A56 56 0 0 0 ${x2} ${y2}L${x3} ${y3}A42 42 0 0 1 ${x4} ${y4}Z" fill="${hex(.78,.13,a+4)}"/>`}
+ const A=pt(60,60,36,t.base),B=pt(60,60,36,t.opp),C=pt(60,60,36,t.t);
+ return`<svg viewBox="0 0 120 120" role="img" aria-label="Colour wheel">${s}<path d="M${A}L${B}M60 60L${C}" stroke="#8b857c" stroke-width="1.3"/><circle cx="${A[0]}" cy="${A[1]}" r="7.5" fill="${t.petal}"/><circle cx="${B[0]}" cy="${B[1]}" r="7.5" fill="${t.name}"/><circle cx="${C[0]}" cy="${C[1]}" r="7.5" fill="${t.third}"/></svg>`}
+function eye(a,t){const on={face:90,tilt:45,side:0}[a];let s='';for(const g of[90,45,0]){const[x,y]=pt(38,86,62,g),o=g===on;s+=(o?`<path d="M${pt(38,86,26,g)}L${pt(38,86,48,g)}" stroke="${t.name}" stroke-width="2.4" stroke-dasharray="1 5" stroke-linecap="round"/>`:'')+`<g transform="translate(${x} ${y}) rotate(${g===90?90:-g+0})"><path d="M-11 0Q0 -9 11 0Q0 9 -11 0Z" fill="${o?t.name:'none'}" stroke="${o?t.name:'#B9B3A9'}" stroke-width="1.6"/><circle r="3.1" fill="${o?PAPER:'#B9B3A9'}"/></g>`}
+ return`<svg viewBox="0 0 120 120" role="img" aria-label="Best seen ${ANG[a][0].toLowerCase()}"><path d="M38 24A62 62 0 0 1 100 86" fill="none" stroke="#DDD8CF" stroke-width="1.4"/>${s}<path d="M38 92V117" stroke="${t.third}" stroke-width="3" stroke-linecap="round"/><path d="M38 97C22 97 15 86 17 72C24 74 28 78 30 83C30 74 33 68 38 64C43 68 46 74 46 83C48 78 52 74 59 72C61 86 54 97 38 97Z" fill="${t.petal}"/></svg>`}
+let F,V,bgk='pop';
+function open_(id,vi=0,push=1){F=BY[id];if(!F)return;V=F.v[vi]||F.v[0];if(push)history[sheet.classList.contains('on')?'replaceState':'pushState']({c:1},'','#'+id+(vi?'-'+(vi+1):''));card();sheet.classList.add('on');document.body.style.overflow='hidden';sheet.scrollTop=0;requestAnimationFrame(()=>sheet.focus({preventScroll:true}))}
+function shut(){sheet.classList.remove('on');document.body.style.overflow='';if(cur)setT(document.documentElement,cur.t)}
+function card(){const t=V.t,longest=Math.max(...F.name.split(' ').map(w=>w.length)),wide=innerWidth>=900,room=wide?innerWidth*.48-110:innerWidth-32;setT(sheet,t);sheet.setAttribute('aria-label',F.name);
+ const ns=Math.min(wide?110:66,Math.floor(room/(longest*.53)));
+ sheet.innerHTML=`<div class="stage" style="--stage:${t[bgk]||PAPER}"><div class="top">${ic('x','x','Close')}<div>${ic('l','p','Flower before')}${ic('r','n','Next flower')}</div></div><img class="big in${V.z<500?" sm":""}" src="${big(V)}" alt="${F.name}, ${V.n}">
+ <div class="bgs"><div role="group" aria-label="Backdrop">${[['paper','Paper',PAPER],['pop','Opposite, pale',t.pop],['bold','Opposite, bold',t.bold],['same','Same family',t.same]].map(([k,n,c])=>`<button class="sw${k===bgk?' on':''}" data-bg="${k}" style="background:${c}" aria-label="${n} backdrop"></button>`).join('')}</div><button class="rn" data-a="rain">Rain only these</button></div></div>
+ <div class="body"><div><h2 class="nm" style="--ns:${ns}px">${F.name}</h2><p class="lt">${F.latin}</p><p class="mean">${F.mean}</p></div>
+ ${F.v.length>1?`<div><h3>${F.v.length} looks</h3><div class="vars">${F.v.map((v,i)=>`<button data-i="${i}" class="${v===V?'on':''}"><img src="${small(v)}" alt=""><span>${v.n}</span></button>`).join('')}</div></div>`:''}
+ <div class="two">${eye(F.angle,t)}<p><span class="k">Best ${ANG[F.angle][0].toLowerCase()}, ${ANG[F.angle][1]}</span>${F.why}</p></div>
+ <dl class="facts"><dt>Job</dt><dd>${F.role}</dd><dt>Kinds</dt><dd>${F.forms.join(', ')}</dd><dt>This photo</dt><dd>${V.n}, ${ANG[V.a][0].toLowerCase()}</dd></dl>
+ <div class="two">${wheel(t)}<div class="sws"><div><i style="background:${t.petal}"></i><b>${t.pale?'Heart':'Petal'}</b><em>${Math.round(t.base)}°</em></div><div><i style="background:${t.name}"></i><b>Its opposite</b><em>${Math.round(t.opp)}°</em></div><div><i style="background:${t.third}"></i><b>${t.own?'Its second colour':'A third away'}</b><em>${Math.round(t.t)}°</em></div><div><i style="background:${t.pop};box-shadow:0 0 0 1px rgba(60,40,20,.15)"></i><b>Backdrop</b><em>${cr(t.name,t.pop).toFixed(1)}:1</em></div></div></div></div>`;fitName()}
+function fitName(){const n=sheet.querySelector('.nm');if(!n)return;let z=parseFloat(getComputedStyle(n).fontSize);while(n.scrollWidth>n.clientWidth&&z>26)n.style.setProperty('--ns',--z+'px')}
+document.fonts&&document.fonts.ready.then(fitName);
+sheet.onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=FLOWERS.indexOf(F),n=FLOWERS.length;
+ if(b.dataset.a==='x')history.state&&history.state.c?history.back():(history.replaceState(null,'',location.pathname),shut());
+ else if(b.dataset.a==='n')open_(FLOWERS[(i+1)%n].id);else if(b.dataset.a==='p')open_(FLOWERS[(i+n-1)%n].id);
+ else if(b.dataset.a==='rain'){only=F;fam='all';draw();history.replaceState(null,'',location.pathname);shut();scrollTo(0,0);refill()}
+ else if(b.dataset.bg){bgk=b.dataset.bg;sheet.querySelector('.stage').style.setProperty('--stage',V.t[bgk]||PAPER);sheet.querySelectorAll('.sw').forEach(s=>s.classList.toggle('on',s===b))}
+ else if(b.dataset.i){const sl=sheet.querySelector('.vars').scrollLeft,st=sheet.scrollTop;V=F.v[+b.dataset.i];history.replaceState(history.state,'','#'+F.id+(+b.dataset.i?'-'+(+b.dataset.i+1):''));card();sheet.querySelector('.vars').scrollLeft=sl;sheet.scrollTop=innerWidth<900?0:st}};
+addEventListener('keydown',e=>{if(!sheet.classList.contains('on'))return;if(e.key==='Escape')sheet.querySelector('[data-a=x]').click();if(e.key==='ArrowRight')sheet.querySelector('[data-a=n]').click();if(e.key==='ArrowLeft')sheet.querySelector('[data-a=p]').click()});
+function route(){const m=location.hash.slice(1).match(/^([a-z]+)(?:-(\d+))?$/);if(m&&BY[m[1]])open_(m[1],(+m[2]||1)-1,0);else shut()}
+addEventListener('popstate',route);
+/* ---------- how + credits ---------- */
+(()=>{const v=FLOWERS[0].v[0],t=v.t,sw=c=>`<svg viewBox="0 0 64 64" style="width:64px;height:64px">${c}</svg>`;
+ $('steps').innerHTML=`<div><img src="${small(v)}" alt="" style="width:64px;height:64px;object-fit:contain"><p><b>Read the petal.</b> Every pixel of the cut-out is counted. The strongest colour that covers the most wins.</p></div>
+ <div>${wheel(t).replace('<svg','<svg style="width:64px;height:64px"')}<p><b>Cross the wheel.</b> The opposite colour, 180° away, becomes the name. Opposites make each other look brighter.</p></div>
+ <div>${sw(`<circle cx="21" cy="24" r="17" fill="${t.petal}"/><circle cx="43" cy="24" r="17" fill="${t.name}" opacity=".92"/><circle cx="32" cy="43" r="17" fill="${t.third}" opacity=".92"/>`)}<p><b>Add a third.</b> The flower's own second colour, like a stem or a centre. If it is too close, step 120° round.</p></div>
+ <div>${sw(`<rect x="2" y="2" width="60" height="60" rx="14" fill="${t.pop}"/><text x="32" y="43" text-anchor="middle" font-family="Bricolage Grotesque,Poppins,sans-serif" font-weight="800" font-size="32" fill="${t.name}">Aa</text>`)}<p><b>Check it reads.</b> Each ink is darkened until it is at least 4.5 to 1 against the paper and the backdrop.</p></div>`;
+ $('cred').innerHTML=FLOWERS.flatMap(f=>f.v.map(v=>`<li>${f.name}, ${v.n}: <a href="https://commons.wikimedia.org/?curid=${v.i}" target="_blank" rel="noopener">${v.by}</a>, ${v.lic}</li>`)).join('')})();
+rw=innerWidth;size();draw();refill();requestAnimationFrame(loop);route();
+</script>
+</body>
+</html>
