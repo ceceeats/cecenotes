@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><meta name=robots content=noindex><title>refs</title><pre id=o style="white-space:pre-wrap">loading</pre><script>
+(async()=>{const n=decodeURIComponent(new URLSearchParams(location.search).get('n')).split('|'),z=t=>new Promise(f=>setTimeout(f,t));let out='';
+for(const s of n){let l=s+' :: ';try{const r=await(await fetch('https://powo.science.kew.org/api/2/search?perPage=3&f=accepted_names&q='+encodeURIComponent(s))).json();const id=r.results[0].fqId;const t=await(await fetch('https://powo.science.kew.org/api/2/taxon/'+id+'?fields=distribution')).json();l+='POWO '+r.results[0].name+' | '+(t.distribution.natives||[]).map(d=>d.name).join(', ').slice(0,330)}catch(e){l+='powo '+e}
+out+=l+'\n';o.textContent=out;await z(250)}
+o.textContent=out+'DONE'})()</script>
