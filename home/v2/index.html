@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>CC Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FCFCFA;--paper:#FFFFFF;--ink:#111;--soft:#4E5257;--faint:#9AA0A6;--rule:#E4E5E6;--grid:#EEF0F1;--cobalt:#2846C7;--sky:#CBD8FF;--hot:#FF5A1F;--jade:#2E9A70;--gold:#E9B23C;--carn:#E8732A;--rose:#EE9C8C;
+  --mono:'Space Mono',ui-monospace,monospace;--sans:'Instrument Sans',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif}
+*{box-sizing:border-box}html,body{margin:0;color:var(--ink);font:400 15px/1.45 var(--sans)}
+body{background:repeating-linear-gradient(90deg,#F4F5F6 0 7px,#FFFFFF 7px 12px,#E2E4E6 12px 15px);min-height:100vh}
+.sheet{background:var(--bg);box-shadow:0 1px 0 rgba(0,0,0,.05),0 24px 50px -30px rgba(30,40,60,.45);padding:0 clamp(16px,2.4vw,30px);margin:18px 0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+/* top */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;font:700 13px var(--mono);letter-spacing:.06em}
+.logo svg{width:26px;height:26px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.pills a{font:400 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink);border-radius:999px;padding:6px 11px}
+.pills a:hover{background:var(--ink);color:var(--bg)}.pills a.hot{background:var(--hot);border-color:var(--hot);color:#fff}
+/* intro */
+.intro{padding:26px 0;border-bottom:1px solid var(--rule)}
+.poster{position:relative;padding:clamp(18px,3vw,34px);background:var(--bg);box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 40px -24px rgba(20,30,40,.35)}
+.intro{padding:0;margin:0;border:0}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;font:500 clamp(58px,12vw,164px)/.8 var(--sans);letter-spacing:-.065em;margin-bottom:18px}.ph .w2{color:var(--hot)}
+.ph .w2{align-self:flex-start;margin-top:.35em}.br{font:400 12px var(--mono);letter-spacing:0;color:var(--soft);align-self:center}
+.pb{display:grid;grid-template-columns:1.3fr 1fr;gap:26px;align-items:end}
+.serif{font:400 17px/1.3 var(--serif);text-align:justify;margin:0;color:#2A2D30}
+.tri{position:absolute;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:8px solid var(--ink)}.t1{top:14px;left:46%}.t2{bottom:16px;right:22%;transform:rotate(180deg)}
+.b2{position:absolute;right:16px;bottom:14px}
+.intro p.big{font:400 clamp(15px,1.75vw,22px)/1.2 var(--mono);text-transform:uppercase;letter-spacing:-.01em;margin:0}
+.intro .tag{margin-top:18px;font:400 clamp(26px,3.4vw,44px)/1.05 var(--sans);letter-spacing:-.02em}
+.intro .tag em{font:italic 400 1.08em/1 var(--serif);color:var(--cobalt)}
+/* section head */
+.sh{display:flex;align-items:baseline;justify-content:space-between;padding:22px 0 12px}
+.sh h2{margin:0;font:500 13px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.sh span{font:400 11px var(--mono);color:var(--faint)}
+/* project tiles on a numbered specimen grid */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;padding-bottom:24px}
+.tile{text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:8px}
+.tile .pic{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--c1)}
+.tile .pic::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--gl) 1px,transparent 1px),linear-gradient(90deg,var(--gl) 1px,transparent 1px);background-size:25% 25%;opacity:.9}
+.tile .pic .no{position:absolute;font:400 9px var(--mono);color:var(--gn);opacity:.9}
+.tile .pic svg.obj{position:absolute;left:50%;top:50%;width:46%;height:46%;transform:translate(-50%,-50%);transition:transform .35s ease}
+.tile .pic svg.obj{overflow:visible}
+.tile:hover .pic svg.obj{transform:translate(-50%,-50%) rotate(-6deg) scale(1.06)}
+.tile .pic .name{position:absolute;left:12px;right:12px;bottom:10px;font:500 clamp(24px,2.5vw,32px)/.9 var(--sans);text-transform:uppercase;color:var(--nc);letter-spacing:-.04em;overflow-wrap:anywhere}
+@media (min-width:1000px){.tile .pic .name{font-size:clamp(17px,1.75vw,23px)}}
+.tile .pic .st{position:absolute;top:10px;right:10px;font:400 9.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;border-radius:999px;padding:5px 8px;background:var(--bg);color:var(--ink)}
+.tile .pic .st.live{background:var(--hot);color:#fff}
+.tile .cap{display:grid;grid-template-columns:18px 1fr;gap:6px;font:400 11.5px/1.35 var(--mono)}
+.tile .cap b{font-weight:400;color:var(--faint)}
+.tile .links{display:flex;flex-wrap:wrap;gap:5px;padding-left:24px}
+.tile .links span{font:400 10px var(--mono);color:var(--cobalt);border:1px solid var(--sky);border-radius:999px;padding:3px 8px;background:#fff}
+.tile.soon .pic{opacity:.92}.tile.soon .pic .st{background:rgba(255,255,255,.85)}
+@media (min-width:1000px){.tiles{grid-template-columns:repeat(3,1fr)}.tile .pic{aspect-ratio:3/2}.tile .pic svg.obj{width:40%;height:56%}}
+/* graph on the specimen grid */
+.graph{position:relative;background:var(--paper);border:1px solid var(--rule);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:calc(100%/12) calc(100%/5)}
+.graph svg{display:block;width:100%;height:auto}
+.graph .edge{stroke:#B9C0C6;stroke-width:1.2;transition:stroke .15s}
+.graph .edge.hot{stroke:var(--cobalt);stroke-width:2.2}
+.graph .lbl{font:400 15px var(--mono);text-transform:uppercase;fill:var(--ink)}
+.graph .node{cursor:pointer}
+/* numbered notes, three columns */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 28px;padding:10px 0 24px}
+.nums div{font:400 12px/1.4 var(--mono)}.nums b{display:block;font-weight:400;color:var(--faint);margin-bottom:2px}
+.foot{display:flex;justify-content:space-between;align-items:center;padding:18px 0 40px;font:400 10.5px var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.05em}
+.foot svg{width:54px;height:54px;color:var(--ink);opacity:.75}
+@media (max-width:720px){.sheet{margin:12px 0}.wrap{padding:0 10px!important}.pb{grid-template-columns:1fr;gap:12px}.intro{margin:0}.t1{left:70%}
+ .wrap{padding:0 16px}.top{flex-direction:column;align-items:flex-start}.pills{justify-content:flex-start}
+ .intro{padding:24px 0 22px}.tiles{grid-template-columns:1fr 1fr;gap:10px}.tile .pic .name{font-size:14px;bottom:8px}.tile .cap{font-size:10.5px}.tile .links{padding-left:0}
+ .nums{grid-template-columns:1fr 1fr;gap:10px 14px}.nums div{font-size:11px}
+ .tile:last-child:nth-child(odd){grid-column:1/-1}.tile:last-child:nth-child(odd) .pic{aspect-ratio:2/1}.tile:last-child:nth-child(odd) .pic svg.obj{width:24%}.graph .lbl{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="sheet"><header class="top">
+  <a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="#2B57E8"><path d="M16 2l3.2 8.6L16 15l-3.2-4.4z"/><path d="M28.1 23l-9-1.5L16 15l5.4.6z"/><path d="M3.9 23l5.7-7 6.4-1-3 6.5z"/></g></svg>CC NOTES</a>
+  <nav class="pills" id="pills"></nav>
+</header></div>
+
+<section class="intro">
+  <div class="poster">
+    <div class="ph"><span class="w1">CC</span><span class="br">[2026]</span><span class="w2">NOTES</span></div>
+    <div class="pb">
+      <p class="big">I keep everything I am building here. Brands, tools, studies and the pictures that started them.</p>
+      <p class="serif">Each project links to the ones it grew out of. Nothing is finished; it is a working archive, kept in the open for myself and the people I build with.</p>
+    </div>
+    <p class="tag">Notes, projects and <em>the threads between them.</em></p>
+    <span class="tri t1"></span><span class="tri t2"></span><span class="br b2">{06}</span>
+  </div>
+</section>
+
+<div class="sheet"><div class="sh"><h2>Projects</h2><span id="count"></span></div>
+<div class="tiles" id="tiles"></div></div>
+
+<div class="sheet"><div class="sh"><h2>Graph</h2><span>hover a dot to see its links</span></div>
+<div class="graph"><svg id="graph" viewBox="0 0 960 400" role="img" aria-label="How the projects link"></svg></div><div style="height:22px"></div></div>
+
+<div class="sheet"><div class="sh"><h2>Threads</h2><span>how they connect</span></div>
+<div class="nums" id="nums"></div>
+
+<footer class="foot"><span>Private notes · not indexed · [2026]</span>
+  <svg viewBox="0 0 60 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1"><g id="tick"></g><path d="M30 30L20 16M30 30l14 6" stroke-width="1.4"/></svg></footer></div>
+</div>
+<script>
+// To add a project: one line. c1 = tile colour, gl = grid lines, gn = grid numbers, nc = name colour, obj = the drawn object.
+const OBJ = {
+  flower: '<image href="/flowers/img/41380341-s.webp" x="-28" y="-34" width="156" height="156"/>',
+  vial: '<g fill="none" stroke="currentColor" stroke-width="2.2"><rect x="34" y="18" width="32" height="12" rx="3"/><path d="M38 30v52a8 8 0 0 0 8 8h8a8 8 0 0 0 8-8V30"/><path d="M38 58h24" opacity=".6"/></g>',
+  tag: '<g fill="none" stroke="currentColor" stroke-width="2.2"><path d="M50 92C34 80 18 64 17 43C16 27 27 17 38 18C45 19 49 26 50 36C51 26 56 18 63 17C75 17 85 27 84 43C83 64 66 80 50 92Z"/><ellipse cx="50" cy="12" rx="5" ry="8"/></g>',
+  cube: '<g fill="none" stroke="currentColor" stroke-width="2.2"><path d="M50 10L86 30V70L50 90L14 70V30Z"/><path d="M14 30L50 50L86 30M50 50V90"/></g>',
+  laser: '<g fill="none" stroke="currentColor" stroke-width="2.2"><rect x="14" y="62" width="72" height="20" rx="3"/><path d="M34 62V30h32v32M50 30V10"/><path d="M50 62v-8" stroke-dasharray="3 3"/></g>',
+  frames: '<g fill="none" stroke="currentColor" stroke-width="2.2"><rect x="12" y="14" width="34" height="42"/><rect x="54" y="14" width="34" height="26"/><rect x="54" y="48" width="34" height="38"/><rect x="12" y="64" width="34" height="22"/></g>'
+};
+const NOTES = [
+  { id: 'bare-signals', title: 'Bare Signals', url: 'https://baresignals.co', status: 'live', note: 'Peptide and compound library, guides and cases.', links: ['3d-jewelry'], obj: 'vial', c1: '#4F5BD5', gl: 'rgba(255,255,255,.18)', gn: '#DCE0FF', nc: '#FFFFFF', oc: '#FFFFFF' },
+  { id: 'bare-stories', title: 'Bare Stories', url: '/bare-stories/', status: 'draft', note: 'Jewelry brand site. Engraved gold and silver, made in Bali.', links: ['3d-jewelry', 'laser-machine', 'moodboard'], obj: 'tag', c1: '#E8732A', gl: 'rgba(255,255,255,.2)', gn: '#FFE3CF', nc: '#FFFFFF', oc: '#FFF3D6' },
+  { id: '3d-jewelry', title: '3D Jewelry', url: '/3d-jewelry/', status: 'draft', note: 'Pendant Lab. Charms, pendants and signets in 3D, chains and try-on.', links: ['bare-stories', 'laser-machine'], obj: 'cube', c1: '#E9B23C', gl: 'rgba(17,17,17,.1)', gn: '#7A5A12', nc: '#111111', oc: '#111111' },
+  { id: 'flowers', title: 'Flowers', url: '/flowers/', status: 'live', note: '45 florist flowers that rain. Varieties, best angles and a colour formula.', links: ['moodboard'], obj: 'flower', c1: '#BDEFF9', gl: 'rgba(14,110,107,.14)', gn: '#0B6A74', nc: '#0B5F69', oc: '#0B5F69' },
+  { id: 'laser-machine', title: 'Laser Machines', url: null, status: 'soon', note: 'Study notes on engraving lasers, samples and settings.', links: ['bare-stories', '3d-jewelry'], obj: 'laser', c1: '#2E9A70', gl: 'rgba(255,255,255,.18)', gn: '#CFF0E1', nc: '#FFFFFF', oc: '#FFFFFF' },
+  { id: 'moodboard', title: 'Moodboard', url: null, status: 'soon', note: 'Saved pictures and references, kept online.', links: ['bare-stories'], obj: 'frames', c1: '#EE9C8C', gl: 'rgba(17,17,17,.08)', gn: '#8E3F31', nc: '#111111', oc: '#111111' }
+];
+const ST = { live: 'Live', draft: 'Draft', soon: 'Soon' }, byId = Object.fromEntries(NOTES.map(n => [n.id, n])), L = 'ABCDEFGHIJ';
+const linksOf = n => [...new Set([...n.links, ...NOTES.filter(m => m.links.includes(n.id)).map(m => m.id)])];
+// pills
+const pills = document.getElementById('pills');
+for (const n of NOTES) { const a = document.createElement('a'); a.textContent = n.title; if (n.url) a.href = n.url; else a.style.opacity = .45; if (n.status === 'live') a.className = 'hot'; pills.append(a); }
+// tiles
+const tiles = document.getElementById('tiles');
+NOTES.forEach((n, i) => { const el = document.createElement(n.url ? 'a' : 'div'); el.className = 'tile' + (n.status === 'soon' ? ' soon' : ''); if (n.url) el.href = n.url;
+  el.style.cssText = `--c1:${n.c1};--gl:${n.gl};--gn:${n.gn};--nc:${n.nc}`;
+  let nos = ''; for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) nos += `<span class="no" style="left:${c * 25 + 1.2}%;top:${r * 25 + 1.5}%">${String(r * 4 + c + 1).padStart(2, '0')}</span>`;
+  el.innerHTML = `<div class="pic">${nos}<svg class="obj" viewBox="0 0 100 100" style="color:${n.oc}">${OBJ[n.obj]}</svg><span class="st ${n.status}">${ST[n.status]}</span><span class="name">${n.title}</span></div>
+    <div class="cap"><b>${L[i]}</b><span>${n.note}</span></div>` + `<div class="links">${linksOf(n).map(id => `<span>[[${byId[id].title}]]</span>`).join('')}</div>`;
+  tiles.append(el); });
+document.getElementById('count').textContent = String(NOTES.length).padStart(2, '0') + ' notes';
+// threads: one numbered line per link
+const nums = document.getElementById('nums'), seen = new Set(); let k = 0;
+for (const n of NOTES) for (const m of n.links) { const key = [n.id, m].sort().join('|'); if (seen.has(key)) continue; seen.add(key);
+  const d = document.createElement('div'); d.innerHTML = `<b>${String(++k).padStart(2, '0')}</b>${n.title} ↔ ${byId[m].title}`; nums.append(d); }
+// graph
+const svg = document.getElementById('graph'), NS = 'http://www.w3.org/2000/svg', E = (t, a) => { const e = document.createElementNS(NS, t); for (const x in a) e.setAttribute(x, a[x]); return e; };
+const C = { x: 480, y: 200 }, P = {}; NOTES.forEach((n, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / NOTES.length; P[n.id] = { x: C.x + Math.cos(a) * 330, y: C.y + Math.sin(a) * 140 }; });
+const edges = [], line = (a, b) => { const p = a === 'hub' ? C : P[a], q = P[b], l = E('line', { x1: p.x, y1: p.y, x2: q.x, y2: q.y, class: 'edge' }); l.dataset.a = a; l.dataset.b = b; svg.append(l); edges.push(l);
+  if (a !== 'hub') { const mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2, ang = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI + 90; svg.append(E('path', { d: 'M-5 4L5 4L0 -5Z', transform: `translate(${mx} ${my}) rotate(${ang})`, fill: '#121314' })); } };
+NOTES.forEach(n => line('hub', n.id)); seen.forEach(key => { const [a, b] = key.split('|'); line(a, b); });
+svg.append(E('circle', { cx: C.x, cy: C.y, r: 16, fill: '#FF5A1F' })); const ht = E('text', { x: C.x, y: C.y + 4, 'text-anchor': 'middle', fill: '#fff', 'font-family': 'Space Mono', 'font-size': 11 }); ht.textContent = 'cc'; svg.append(ht);
+for (const n of NOTES) { const p = P[n.id], g = E('g', { class: 'node' }); g.append(E('circle', { cx: p.x, cy: p.y, r: 11, fill: n.c1, stroke: '#111', 'stroke-width': 1 }));
+  const t = E('text', { x: p.x, y: p.y + 32, 'text-anchor': 'middle', class: 'lbl' }); t.textContent = n.title; g.append(t);
+  g.onmouseenter = () => edges.forEach(l => l.classList.toggle('hot', l.dataset.a === n.id || l.dataset.b === n.id)); g.onmouseleave = () => edges.forEach(l => l.classList.remove('hot'));
+  g.onclick = () => { if (n.url) location.href = n.url; }; svg.append(g); }
+// little clock in the footer
+const tk = document.getElementById('tick'); for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; tk.append(E('line', { x1: 30 + Math.cos(a) * 22, y1: 30 + Math.sin(a) * 22, x2: 30 + Math.cos(a) * 27, y2: 30 + Math.sin(a) * 27 })); }
+</script>
+</body>
+</html>

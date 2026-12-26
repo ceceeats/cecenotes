@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<!-- Flowers v1, 26 Dec 2026. Rain hero, traced photo cut-outs, colour formula. Pictures live in /flowers/img, facts in /flowers/v1/data.js -->
+<!-- Flowers v2, 26 Dec 2026. Florist version: marks, vase life, cutting, transport, local and premium kinds, sources. Pictures live in /flowers/img2, facts in /flowers/v2/data.js -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -37,7 +37,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .f img{position:absolute;inset:0 4%;width:92%;height:100%;object-fit:contain;transition:transform .45s cubic-bezier(.2,1.3,.4,1)}
 .f:hover img,.f:active img{transform:rotate(-5deg) scale(1.07)}
 .f b{font:700 16px/1.02 var(--d);font-stretch:84%;letter-spacing:-.02em;margin-top:7px;max-width:100%}
+.f b.lg{font-size:14px}
 .f span{font:500 12px/1.2 var(--s);margin-top:3px}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:8px 0 4px}
+.chips button{display:flex;align-items:center;justify-content:center;gap:6px;height:40px;border-radius:99px;font:600 13px/1 var(--s);box-shadow:inset 0 0 0 1.5px var(--rule);color:var(--ink);white-space:nowrap}
+.chips svg,.mk svg,.m svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.chips .on{background:var(--pop);box-shadow:inset 0 0 0 1.5px var(--name);color:var(--name)}
+.f .m{display:flex;align-items:center;justify-content:center;gap:3px;margin-top:5px;font:600 12px/1 var(--s);color:var(--ink)}
+.f .m svg{width:15px;height:15px}.f .m em{font-style:normal;margin-left:3px;white-space:nowrap}
 .none{grid-column:1/-1;padding:30px 0;color:var(--soft)}
 .how{border-top:1px solid var(--rule);padding:24px 0 10px}
 .how h2,.cred h2{font:750 28px/1 var(--d);font-stretch:84%;letter-spacing:-.03em;margin:0 0 14px;color:var(--name);transition:color .9s}
@@ -47,11 +54,34 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cred{border-top:1px solid var(--rule);padding:22px 0 60px;font-size:13px;color:var(--soft)}
 .cred summary{cursor:pointer;font:600 14px var(--s);color:var(--ink)}
 .cred ol{columns:1;padding:0;list-style:none;margin:12px 0 0}.cred li{break-inside:avoid;padding:3px 0;overflow-wrap:anywhere}.cred a{color:inherit}
+.mk{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.mk span{display:inline-flex;align-items:center;gap:5px;font:600 13px/1 var(--s);padding:7px 11px 7px 8px;border-radius:99px;background:var(--pop);color:var(--name)}
+.mk .w{color:var(--petal);background:none;box-shadow:inset 0 0 0 1.5px currentColor}
+.gl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gl div{background:color-mix(in srgb,var(--pop) 42%,var(--paper));border-radius:16px;padding:11px 12px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.gl small{font:600 12.5px/1.1 var(--s);color:var(--ink)}
+.gl b{font:750 23px/1 var(--d);font-stretch:86%;letter-spacing:-.02em;color:var(--name)}
+.gl b i{font-style:normal;font-size:15px;letter-spacing:0}
+.gl .wd{font-size:17.5px;line-height:1.08}
+.gl svg{display:block;width:100%;height:13px;margin-top:auto}
+.gl p{margin:0;font-size:12.5px;line-height:1.25}
+.care{font-size:17px;line-height:1.4;margin:0}
+.jr{display:grid;gap:12px}
+.jr>div{display:grid;grid-template-columns:70px minmax(0,1fr);gap:14px;align-items:center}
+.jr .art{width:70px;height:70px;border-radius:18px;background:color-mix(in srgb,var(--pop) 42%,var(--paper));display:block}
+.jr small{display:block;font:600 12.5px/1.2 var(--s);color:var(--petal)}
+.jr b{display:block;font:700 18px/1.08 var(--d);font-stretch:88%;color:var(--name);margin:2px 0 3px}
+.jr p{margin:0;line-height:1.35}
+.stg{display:flex;gap:2px;margin:3px 0 2px}.stg svg{width:30px;height:32px}
+.idn{display:grid;gap:12px}.idn>div{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px}.idn svg{width:24px;height:24px;fill:none;stroke:var(--petal);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.idn b{font-weight:600;color:var(--petal);display:block}.idn p{margin:0}
+.did{margin:0;padding:0;list-style:none;display:grid;gap:12px}.did li{font:500 17px/1.38 var(--s);padding-left:14px;border-left:3px solid var(--third)}
+.src{font-size:13px;line-height:1.5;color:var(--soft)}.src a{color:var(--ink)}.src p{margin:0 0 6px}
 /* card */
 .sheet:focus{outline:0}
 .sheet{position:fixed;inset:0;z-index:20;background:var(--paper);overflow-y:auto;overscroll-behavior:contain;transform:translateY(102%);visibility:hidden;transition:transform .38s cubic-bezier(.2,.8,.2,1),visibility 0s .38s}
 .sheet.on{transform:none;visibility:visible;transition:transform .38s cubic-bezier(.2,.8,.2,1)}
-.stage{position:relative;height:47svh;min-height:300px;max-height:470px;background:var(--stage,var(--pop));transition:background .45s;overflow:hidden}
+.stage{position:relative;height:39svh;min-height:270px;max-height:420px;background:var(--stage,var(--pop));transition:background .45s;overflow:hidden}
 .stage .big{position:absolute;inset:52px 20px 50px;width:calc(100% - 40px);height:calc(100% - 102px);object-fit:contain}
 .stage .big.in{animation:drop .6s cubic-bezier(.2,1.25,.4,1)}
 @keyframes drop{from{transform:translateY(-70%) rotate(-14deg)}to{transform:none}}
@@ -65,8 +95,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .bgs .sw.on{box-shadow:0 0 0 2px var(--paper),0 0 0 4.5px var(--name)}
 .bgs .rn{font:600 13px/1 var(--s);background:var(--paper);color:var(--petal);padding:10px 14px;border-radius:99px}
 .body{padding:16px 16px 34px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
-.nm{margin:0;font:800 var(--ns,58px)/.88 var(--d);font-stretch:88%;letter-spacing:-.025em;color:var(--name)}
-.lt{margin:7px 0 0;font:500 16px/1.25 var(--s);color:var(--petal)}
+.nm{margin:0;font:800 var(--ns,58px)/1.04 var(--d);font-stretch:88%;letter-spacing:-.025em;color:var(--name)}
+.lt{margin:4px 0 0;font:500 16px/1.25 var(--s);color:var(--petal)}
 .mean{margin:8px 0 0;font-size:16px;line-height:1.4}
 .body h3{margin:0 0 8px;font:700 18px/1 var(--d);font-stretch:88%;letter-spacing:-.02em;color:var(--third)}
 .vars{display:flex;gap:6px;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}.vars::-webkit-scrollbar{display:none}
@@ -83,14 +113,20 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .facts{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}
 .facts dt{font-weight:600;color:var(--petal)}.facts dd{margin:0}
 @media (min-width:900px){
+ .chips{display:flex;gap:10px;padding:10px 0 4px}.chips button{height:46px;padding:0 20px 0 15px;font-size:15px}.chips svg{width:20px;height:20px}
+ .f .m{font-size:14px;margin-top:7px}.f .m svg{width:18px;height:18px}
+ .mk{margin-top:16px;gap:8px}.mk span{font-size:15px;padding:9px 14px 9px 10px}
+ .gl{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.gl div{padding:15px 14px}.gl small{font-size:clamp(12.5px,1vw,14px);white-space:nowrap}.gl b{font-size:28px}.gl .wd{font-size:19px}.gl p{font-size:14px}
+ .care{font-size:19px}.jr{grid-template-columns:1fr 1fr;gap:20px 24px}.jr>div{grid-template-columns:84px minmax(0,1fr);align-items:start}.jr .art{width:84px;height:84px}.jr b{font-size:20px}.jr small{font-size:14px}.stg svg{width:34px;height:36px}
+ .idn,.did{grid-template-columns:1fr 1fr;gap:24px}.idn{font-size:16px}.did li{font-size:18px}.src{font-size:14px}
  .hero{height:min(78vh,820px)}.word{font-size:min(23vw,360px)}
  .wrap{padding:0 36px}.bar{padding:26px 0 8px;gap:20px}.bar input{height:54px;font-size:22px}#count{font-size:15px}
  .dots{display:flex;gap:26px;padding:12px 0 22px}.dots i{width:34px;height:34px}.dots button{font-size:13px}
- .grid{gap:38px 18px;padding-bottom:60px}.f{flex-basis:calc((100% - 72px)/5)}.f b{font-size:23px;margin-top:12px}.f span{font-size:14px}
+ .grid{gap:38px 18px;padding-bottom:60px}.f{flex-basis:calc((100% - 72px)/5)}.f b,.f b.lg{font-size:23px;margin-top:12px}.f span{font-size:14px}
  .how{padding:40px 0 30px}.how h2,.cred h2{font-size:44px;margin-bottom:22px}.steps{grid-template-columns:repeat(4,1fr);gap:28px}.steps div{grid-template-columns:1fr;gap:14px;align-content:start}
  .cred ol{columns:3;column-gap:30px}
- .sheet.on{display:grid;grid-template-columns:52% 48%;overflow:hidden}
- .stage{height:100vh;max-height:none}.stage .big{inset:90px 60px 90px;width:calc(100% - 120px);height:calc(100% - 180px)}
+ .sheet.on{display:grid;grid-template-columns:42% 58%;overflow:hidden}
+ .stage{height:100vh;max-height:none}.stage .big{inset:90px 44px 90px;width:calc(100% - 88px);height:calc(100% - 180px)}
  .stage .big.sm{inset:0;margin:auto;width:min(66%,460px);height:min(62%,460px)}
  .top{left:24px;right:24px;top:22px}.bgs{left:28px;right:28px;bottom:26px}.bgs .sw{width:38px;height:38px}
  .body{height:100vh;overflow-y:auto;padding:44px 52px 50px;gap:28px;align-content:start}
@@ -110,14 +146,15 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <div class="now"><button id="nowb"></button><button id="pour">Pour more</button></div>
 </header>
 <main class="wrap">
-  <div class="bar"><input id="q" type="search" placeholder="Find a flower" aria-label="Find a flower" autocomplete="off"><span id="count"></span></div>
+  <div class="bar"><input id="q" type="search" placeholder="Find a flower, or bunga" aria-label="Find a flower" autocomplete="off"><span id="count"></span></div>
+  <div class="chips" id="chips" role="group" aria-label="Pick a kind"></div>
   <div class="dots" id="dots" role="group" aria-label="Pick a colour"></div>
   <div class="grid" id="grid"></div>
   <section class="how"><h2>How the colours are picked</h2><div class="steps" id="steps"></div></section>
   <section class="cred"><details><summary>Photo credits</summary><p>Every flower is a real photo from Wikimedia Commons, cut out from its background, with small colour fixes on a few. The cut-outs keep the licence of the original.</p><ol id="cred"></ol></details></section>
 </main>
 <section class="sheet" id="sheet" tabindex="-1" role="dialog" aria-modal="true" aria-label="Flower"></section>
-<script src="/flowers/v1/data.js"></script>
+<script src="/flowers/v2/data.js"></script>
 <script>
 /* ---------- colour formula ----------
  1 petal  = the strongest colour covering most of the flower (measured from the photo)
@@ -137,21 +174,33 @@ function theme(v){const[pl,pc,ph]=v.p,[sl,sc,sh]=v.s,pale=pc<.05,base=pale?sh:ph
  let t=pale?H(base+120):sh,own=!pale&&sc>.04&&gap(sh,ph)>40&&gap(sh,opp)>30;if(!pale&&!own)t=H(base+120);
  const pop=pale||pl>.86?hex(.86,.085,opp):hex(.925,.06,opp),bold=pale?hex(.76,.12,opp):hex(.83,.115,opp),same=hex(pale?.9:.94,pale?.075:.05,base);
  return{base,opp,t,own,pale,pop,bold,same,name:ink(opp,pop),petal:ink(base,pop),third:ink(t,pop)}}
-const $=i=>document.getElementById(i),BY=Object.fromEntries(FLOWERS.map(f=>[f.id,f])),IM='/flowers/img/';
+const $=i=>document.getElementById(i),BY=Object.fromEntries(FLOWERS.map(f=>[f.id,f])),IM='/flowers/img2/';
 for(const f of FLOWERS)for(const v of f.v){v.t=theme(v);v.f=f}
 const small=v=>IM+v.i+'-s.webp',big=v=>IM+v.i+'.webp';
 const ANG={face:['Face on','90°'],tilt:['Tilted','45°'],side:['From the side','0°']};
 const setT=(el,t)=>{for(const k of['name','petal','third','pop'])el.style.setProperty('--'+k,t[k])};
 /* ---------- families of colour ---------- */
 const FAM=[['all','All','conic-gradient(#e33,#f90,#fd3,#5b5,#48e,#a5e,#f6a,#e33)','#b06'],['red','Red','#D5202F'],['pink','Pink','#F27DAE'],['orange','Orange','#F58A3C'],['yellow','Yellow','#F9CB2E'],['white','White','#FFFFFF','#CFC8BC'],['green','Green','#9CC24A'],['blue','Blue','#4668D9'],['purple','Purple','#9A5BC4']];
+/* ---------- marks ---------- */
+const MI={L:'<path d="M5 19C4 9 10 4 20 4c0 10-5 16-15 15zM5 19c3-5 6-8 10-10"/>',I:'<path d="M21 3L3 10.5l6.5 3L13 20z M9.5 13.5L21 3"/>',X:'<path d="M7 4h10l4 5.5L12 21 3 9.5zM3 9.5h18M9 9.5L12 21l3-11.500L12 4z"/>',
+ v:'<path d="M8 3h8M9 3c0 5-4 6-4 11 0 4 2 7 7 7s7-3 7-7c0-5-4-6-4-11M5.500 13h13"/>',s:'<path d="M7 20c-3-4 3-5 0-9M12 20c-3-5 3-7 0-13M17 20c-3-4 3-5 0-9"/>',z:'<path d="M12 21V11M12 14c-5 0-7-3-7-7 5 0 7 3 7 7zM12 11c0-4 2-7 7-7 0 5-3 7-7 7z"/>',
+ p:'<path d="M12 4L2.500 20h19zM12 10v4.500M12 17.300v.2"/>',c:'<path d="M5 20V8l3.500-4L11 7h2l2.500-3L19 8v12zM9.500 12v.5M14.500 12v.5M10.500 16l1.500 1 1.500-1"/>',e:'<path d="M12 8c-5-3-8 0-8 5s4 8 8 7c4 1 8-2 8-7s-3-8-8-5zM12 8c0-3 1-4 3-5M4 4l16 17"/>',u:'<path d="M12 20V4M6 10l6-6 6 6"/>',k:'<path d="M12 3v18M4 7.500l16 9M20 7.500l-16 9"/>',d:'<path d="M12 4v3M12 17v3M4 12h3M17 12h3M6.300 6.300l2 2M15.700 15.700l2 2M17.700 6.300l-2 2M8.300 15.700l-2 2"/><circle cx="12" cy="12" r="3.400"/>'};
+const mi=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${MI[k]}</svg>`;
+const TIER={L:'Local',I:'Imported',X:'Luxury'},FLAG={s:'Scented',c:'Deadly to cats',p:'Poisonous to eat',e:'Keep away from fruit',u:'Keep it upright',k:'No fridge',d:'Dries well'};
+const num=x=>parseInt(x),til=x=>/~$/.test(x)?'~'+x.slice(0,-1):x;
+const days=f=>num(f.vase[0])===num(f.vase[1])?''+num(f.vase[0]):num(f.vase[0])+' to '+num(f.vase[1]),dw=f=>num(f.vase[1])>1?'days':'day',short=f=>days(f).replace(' to ','–')+' '+dw(f);
+const KIND=[['L','Local',f=>f.marks.includes('L')],['I','Imported',f=>f.marks.includes('I')],['X','Luxury',f=>f.marks.includes('X')],['v','Lasts 10 days',f=>num(f.vase[0])>=10],['s','Scented',f=>f.flags.includes('s')],['z','Easy to grow',f=>f.ease>=7]];
+let kind=null;const kf=f=>!kind||KIND.find(k=>k[0]===kind)[2](f);
+$('chips').innerHTML=KIND.map(([k,n])=>`<button data-k="${k}" aria-pressed="false">${mi(k)}${n}</button>`).join('');
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;kind=kind===b.dataset.k?null:b.dataset.k;only=null;draw();refill()};
 let fam='all',only=null;
 const pick=f=>fam==='all'?f.v[0]:f.v.find(v=>v.c===fam);
 $('dots').innerHTML=FAM.map(([k,n,c,c2])=>`<button data-k="${k}" style="--c:${c};${c2?'--c2:'+c2:''}" aria-pressed="false"><i></i>${n}</button>`).join('');
 $('dots').onclick=e=>{const b=e.target.closest('button');if(!b)return;fam=b.dataset.k;only=null;draw();refill()};
-function draw(){const q=$('q').value.trim().toLowerCase();for(const b of $('dots').children){const on=b.dataset.k===fam;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}
- const L=FLOWERS.filter(f=>pick(f)&&(!q||(f.name+' '+f.latin+' '+f.forms.join(' ')+' '+f.v.map(v=>v.n).join(' ')).toLowerCase().includes(q)));
+function draw(){const q=$('q').value.trim().toLowerCase();for(const b of $('chips').children){const on=b.dataset.k===kind;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}for(const b of $('dots').children){const on=b.dataset.k===fam;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}
+ const L=FLOWERS.filter(f=>pick(f)&&kf(f)&&(!q||(f.name+' '+f.nama+' '+f.latin+' '+f.forms.join(' ')+' '+f.v.map(v=>v.n).join(' ')).toLowerCase().includes(q)));
  $('count').textContent=L.length+(L.length===1?' flower':' flowers');
- $('grid').innerHTML=L.map(f=>{const v=pick(f),n=f.v.length;return`<button class="f" data-id="${f.id}" data-v="${f.v.indexOf(v)}"><span class="p"><img src="${small(v)}" alt="${f.name}, ${v.n}" loading="lazy" decoding="async"></span><b style="color:${v.t.name}">${f.name}</b><span style="color:${v.t.petal}">${n===1?v.n:n+' looks'}</span></button>`}).join('')||'<p class="none">Nothing by that name yet. Try a colour instead.</p>'}
+ $('grid').innerHTML=L.map(f=>{const v=pick(f),n=f.v.length;return`<button class="f" data-id="${f.id}" data-v="${f.v.indexOf(v)}"><span class="p"><img src="${small(v)}" alt="${f.name}, ${v.n}" loading="lazy" decoding="async"></span><b style="color:${v.t.name}"${f.name.split(" ").some(w=>w.length>12)?' class="lg"':""}>${f.name}</b><span class="m" style="color:${v.t.petal}">${[...f.marks].map(mi).join('')}<em>${short(f)}</em></span></button>`}).join('')||'<p class="none">Nothing matches all of that. Tap All, or clear a mark.</p>'}
 $('q').oninput=draw;$('grid').onclick=e=>{const b=e.target.closest('.f');if(b)open_(b.dataset.id,+b.dataset.v)};
 /* ---------- rain ---------- */
 const hero=$('hero'),cv=[$('rear'),$('front')],cx=cv.map(c=>c.getContext('2d')),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -159,7 +208,7 @@ let W=0,HH=0,D=1,drops=[],cache={},running=true,last=0;
 function size(){W=hero.clientWidth;HH=hero.clientHeight;D=Math.min(2,devicePixelRatio||1);cv.forEach(c=>{c.width=W*D;c.height=HH*D})}
 const load=v=>cache[v.i]||(cache[v.i]=(()=>{const m=new Image;m.decoding='async';m.src=small(v);return m})());
 let bag=[];
-function pool(){if(only)return only.v;return FLOWERS.flatMap(f=>f.v.filter(v=>fam==='all'||v.c===fam))}
+function pool(){if(only)return only.v;const a=FLOWERS.filter(kf).flatMap(f=>f.v.filter(v=>fam==='all'||v.c===fam));return a.length?a:FLOWERS.flatMap(f=>f.v)}
 function next(){if(!bag.length)bag=pool().slice().sort(()=>Math.random()-.5);return bag.pop()}
 const rnd=(a,b)=>a+Math.random()*(b-a);
 let lane=0;
@@ -188,18 +237,59 @@ function wheel(t){let s='';for(let i=0;i<48;i++){const a=i*7.5,[x1,y1]=pt(60,60,
  return`<svg viewBox="0 0 120 120" role="img" aria-label="Colour wheel">${s}<path d="M${A}L${B}M60 60L${C}" stroke="#8b857c" stroke-width="1.3"/><circle cx="${A[0]}" cy="${A[1]}" r="7.5" fill="${t.petal}"/><circle cx="${B[0]}" cy="${B[1]}" r="7.5" fill="${t.name}"/><circle cx="${C[0]}" cy="${C[1]}" r="7.5" fill="${t.third}"/></svg>`}
 function eye(a,t){const on={face:90,tilt:45,side:0}[a];let s='';for(const g of[90,45,0]){const[x,y]=pt(38,86,62,g),o=g===on;s+=(o?`<path d="M${pt(38,86,26,g)}L${pt(38,86,48,g)}" stroke="${t.name}" stroke-width="2.4" stroke-dasharray="1 5" stroke-linecap="round"/>`:'')+`<g transform="translate(${x} ${y}) rotate(${g===90?90:-g+0})"><path d="M-11 0Q0 -9 11 0Q0 9 -11 0Z" fill="${o?t.name:'none'}" stroke="${o?t.name:'#B9B3A9'}" stroke-width="1.6"/><circle r="3.1" fill="${o?PAPER:'#B9B3A9'}"/></g>`}
  return`<svg viewBox="0 0 120 120" role="img" aria-label="Best seen ${ANG[a][0].toLowerCase()}"><path d="M38 24A62 62 0 0 1 100 86" fill="none" stroke="#DDD8CF" stroke-width="1.4"/>${s}<path d="M38 92V117" stroke="${t.third}" stroke-width="3" stroke-linecap="round"/><path d="M38 97C22 97 15 86 17 72C24 74 28 78 30 83C30 74 33 68 38 64C43 68 46 74 46 83C48 78 52 74 59 72C61 86 54 97 38 97Z" fill="${t.petal}"/></svg>`}
+/* ---------- drawings ---------- */
+const G='#6F8F3A',SO='#B98B5E',ST='#D9CDB9';
+function grow(k,t){const P=t.petal,soil='<path d="M6 44h60" stroke="'+SO+'" stroke-width="2.500" stroke-linecap="round" stroke-dasharray="1 5"/>',up=(x,h)=>`<path d="M${x} 46V${46-h}" stroke="${G}" stroke-width="3" stroke-linecap="round"/><path d="M${x} ${46-h*.45}c-9 0-12-5-12-10 8 0 12 4 12 10zM${x} ${46-h*.62}c0-7 5-11 12-11 0 7-5 11-12 11z" fill="${G}"/>`,root=(x,y)=>`<path d="M${x-5} ${y}c-1 5-5 6-6 9M${x} ${y}v10M${x+5} ${y}c1 5 5 6 6 9" stroke="${SO}" stroke-width="1.800" fill="none" stroke-linecap="round"/>`;
+ const D={seed:up(36,24)+soil+`<ellipse cx="36" cy="52" rx="8" ry="5" fill="${SO}"/>`+root(36,56),
+ bulb:up(36,20)+soil+`<path d="M36 44c3 5 12 7 12 13 0 5-5 7-12 7s-12-2-12-7c0-6 9-8 12-13z" fill="${ST}" stroke="${SO}" stroke-width="1.600"/><path d="M36 46c-2 6-4 9-4 17M36 46c2 6 4 9 4 17" stroke="${SO}" fill="none" stroke-width="1.200"/>`,
+ corm:up(36,20)+soil+`<ellipse cx="36" cy="56" rx="13" ry="8" fill="${ST}" stroke="${SO}" stroke-width="1.600"/><path d="M24 54q12 5 24 0" stroke="${SO}" fill="none" stroke-width="1.200"/>`,
+ tuber:up(36,20)+soil+`<path d="M36 46c-8 2-17 6-18 13 6 3 13-3 18-11 0 8-4 14 1 19 6-4 4-12 1-19 5 7 11 12 17 9-1-6-11-9-19-11z" fill="${ST}" stroke="${SO}" stroke-width="1.500" stroke-linejoin="round"/>`,
+ rhizome:up(26,20)+up(50,14)+soil+`<rect x="12" y="50" width="48" height="10" rx="5" fill="${ST}" stroke="${SO}" stroke-width="1.600"/><path d="M24 50v10M36 50v10M48 50v10" stroke="${SO}" stroke-width="1.200"/>`+root(30,60),
+ root:up(28,22)+up(44,17)+soil+`<path d="M36 46c-6 5-10 11-9 19M36 46c0 7-1 13 1 20M36 46c6 5 11 10 10 18" stroke="${SO}" stroke-width="4.500" fill="none" stroke-linecap="round"/>`,
+ division:up(22,22)+up(50,22)+soil+root(22,47)+root(50,47)+`<path d="M36 22v42" stroke="${P}" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round"/>`,
+ cutting:up(36,28)+soil+`<path d="M36 46v11" stroke="${G}" stroke-width="3"/><path d="M30 60l12-5" stroke="${P}" stroke-width="2.400" stroke-linecap="round"/>`+root(36,57),
+ plantlet:`<path d="M12 52q24-8 48 0" stroke="${SO}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M36 47c-4-14-14-17-21-16 1 10 9 16 21 16zM36 47c4-14 14-17 21-16-1 10-9 16-21 16zM36 47c-5-10-4-19 0-26 4 7 5 16 0 26z" fill="${G}"/><path d="M34 50c-4 6-12 5-14 13M38 50c3 7 12 6 13 13" stroke="${ST}" stroke-width="3" fill="none" stroke-linecap="round"/>`};
+ const bush=`<path d="M36 58V40M36 50l-9-9M36 48l9-9" stroke="${SO}" stroke-width="3" stroke-linecap="round"/><path d="M14 38c-3-11 6-16 11-15 3-10 19-10 22 0 6-1 14 5 11 15-3 8-41 8-44 0z" fill="${G}"/>`+[[24,33],[36,24],[48,33],[36,37]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="${P}"/>`).join('')+'<path d="M10 60h52" stroke="'+SO+'" stroke-width="2.500" stroke-linecap="round" stroke-dasharray="1 5"/>';
+ D.shrub=D.bush=bush;D.tree=`<path d="M36 62V34M36 46l-8-8" stroke="${SO}" stroke-width="5" stroke-linecap="round"/><path d="M36 8c12 0 20 8 20 17s-8 16-20 16-20-7-20-16S24 8 36 8z" fill="${G}"/>`+[[27,20],[42,17],[34,30],[47,29]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.600" fill="${P}"/>`).join('')+'<path d="M12 63h48" stroke="'+SO+'" stroke-width="2.500" stroke-linecap="round" stroke-dasharray="1 5"/>';
+ return`<svg class="art" viewBox="0 0 72 72" aria-hidden="true">${D[k]||D.seed}</svg>`}
+/* 0 closed bud, 1 just opening, 2 half, 3 full */
+const BUD=[c=>`<path d="M15 5c-6 5-6 12 0 16 6-4 6-11 0-16z" fill="${c}"/>`,c=>`<path d="M15 21c-9-3-8-11-5-15l5 4 5-4c3 4 4 12-5 15z" fill="${c}"/>`,c=>`<path d="M15 21C5 19 3 12 4 6l6 4 5-6 5 6 6-4c1 6-1 13-11 15z" fill="${c}"/>`,c=>[0,60,120,180,240,300].map(a=>`<ellipse cx="15" cy="7" rx="4.300" ry="6" fill="${c}" transform="rotate(${a} 15 13)"/>`).join('')+`<circle cx="15" cy="13" r="3.400" fill="#fff" opacity=".85"/>`];
+const spike=(n,c,g)=>`<path d="M15 32V4" stroke="${g}" stroke-width="2"/>`+[25,18.500,12,6].map((y,i)=>i<n?`<circle cx="10" cy="${y}" r="4" fill="${c}"/><circle cx="20" cy="${y}" r="4" fill="${c}"/>`:`<ellipse cx="11.500" cy="${y}" rx="1.800" ry="2.700" fill="${g}"/><ellipse cx="18.500" cy="${y}" rx="1.800" ry="2.700" fill="${g}"/>`).join('');
+function stages(k,t){const sp=k==='S',on=sp?1:+k;return`<div class="stg" role="img" aria-label="${sp?'Lowest flowers open':['Closed bud','Just opening','Half open','Fully open'][on]}">${[0,1,2,3].map(i=>{const o=i===on,c=o?t.petal:'#DDD8CF',g=o?t.third:'#DDD8CF';return`<svg viewBox="0 0 30 34">${sp?spike([0,1,3,4][i],c,g):`<path d="M15 32V18" stroke="${g}" stroke-width="2" stroke-linecap="round"/>`+BUD[i](c)}</svg>`}).join('')}</div>`}
+const cutArt=t=>`<svg class="art" viewBox="0 0 72 72" aria-hidden="true"><path d="M36 64V30" stroke="${G}" stroke-width="4" stroke-linecap="round"/><g transform="translate(16 4) scale(1.33)">${BUD[1](t.petal)}</g><path d="M14 58l40-16M14 46l40 10" stroke="${t.name}" stroke-width="3.200" stroke-linecap="round"/><circle cx="11" cy="60" r="4.500" fill="none" stroke="${t.name}" stroke-width="2.600"/><circle cx="11" cy="44" r="4.500" fill="none" stroke="${t.name}" stroke-width="2.600"/></svg>`;
+const boxArt=(t,up)=>up?`<svg class="art" viewBox="0 0 72 72" aria-hidden="true"><path d="M18 38h36l-4 26H22z" fill="${ST}" stroke="${SO}" stroke-width="2" stroke-linejoin="round"/><path d="M28 38V20M36 38V14M44 38V20" stroke="${G}" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="18" r="5" fill="${t.petal}"/><circle cx="36" cy="11" r="5" fill="${t.petal}"/><circle cx="44" cy="18" r="5" fill="${t.petal}"/><path d="M36 60V46M31 50l5-5 5 5" stroke="${t.name}" stroke-width="2.600" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`:`<svg class="art" viewBox="0 0 72 72" aria-hidden="true"><path d="M16 32h34M16 38h34" stroke="${G}" stroke-width="3" stroke-linecap="round"/><circle cx="54" cy="31" r="5.500" fill="${t.petal}"/><circle cx="54" cy="39" r="5.500" fill="${t.petal}"/><path d="M8 42h56v16H8z" fill="${ST}" stroke="${SO}" stroke-width="2" stroke-linejoin="round"/><path d="M8 42l5-20h46l5 20" fill="none" stroke="${SO}" stroke-width="2" stroke-linejoin="round"/><path d="M30 50h12" stroke="${t.name}" stroke-width="2.600" stroke-linecap="round"/></svg>`;
+const vaseArt=t=>`<svg class="art" viewBox="0 0 72 72" aria-hidden="true"><path d="M36 44V20M36 44l-9-17M36 44l9-17" stroke="${G}" stroke-width="3" stroke-linecap="round"/><circle cx="36" cy="16" r="7" fill="${t.petal}"/><circle cx="25" cy="24" r="6" fill="${t.petal}"/><circle cx="47" cy="24" r="6" fill="${t.petal}"/><path d="M27 36h18c0 7 6 9 6 17s-5 12-15 12-15-4-15-12 6-10 6-17z" fill="${t.pop}" stroke="${t.name}" stroke-width="2.200" stroke-linejoin="round" fill-opacity=".85"/><path d="M22 50h28" stroke="${t.name}" stroke-width="1.800"/></svg>`;
+const bar=(a,b)=>`<svg viewBox="0 0 140 13" preserveAspectRatio="none" aria-hidden="true"><rect y="3" width="140" height="7" rx="3.500" fill="#E4DFD6"/><rect x="0" y="3" width="${Math.min(28,b)*5}" height="7" rx="3.500" fill="var(--petal)" opacity=".38"/><rect y="3" width="${Math.min(28,a)*5}" height="7" rx="3.500" fill="var(--petal)"/></svg>`;
+const pips=(n,m)=>`<svg viewBox="0 0 ${m*14} 13" preserveAspectRatio="xMinYMid meet" aria-hidden="true">${Array.from({length:m},(_,i)=>`<circle cx="${i*14+6}" cy="6.500" r="5" fill="${i<n?'var(--petal)':'#E4DFD6'}"/>`).join('')}</svg>`;
+const LONG=n=>n<=3?'Enjoy it today':n<=6?'Short and sweet':n<=10?'About a week':n<=16?'Up to two weeks':'One of the longest';
+const EASE=n=>n<=3?'Hard':n<=6?'Needs some care':'Easy',PRICE=['','Everyday','Fair','A treat','Premium','Luxury'],CLIM={T:'Happy in Bali heat',H:'Wants cool highlands',C:'Needs a cold season'};
+const FROM={seed:'Seed',bulb:'Bulb',corm:'Corm, a small solid bulb',tuber:'Tuber, a fat root',rhizome:'Rhizome, a stem underground',root:'Bare root',division:'A piece split from the mother plant',cutting:'Cutting, a snipped stem that roots',plantlet:'Baby plant from a lab or offshoot',shrub:'A woody shrub',bush:'A thorny bush',tree:'A tree'};
+const SRC={okstate:['Oklahoma State University, cut flower care','https://extension.okstate.edu/fact-sheets/the-care-and-handling-of-cut-flowers'],usda:['USDA Handbook 66, cut flowers','https://corpora.tika.apache.org/base/docs/govdocs1/121/121033.pdf'],gcca:['WFLO storage manual, flowers','https://www.gcca.org/system/files/FloralNurseryStock_4_0.pdf'],ncsu07:['NC State, specialty cut flower tests','https://cutflowers.ces.ncsu.edu/cutflowers-postharvest/2007-postharvest-treatment-of-specialty-cut-flowers'],ncsut:['Tropical cut flower guide','https://hortscans.ces.ncsu.edu/uploads/t/r/tropical_5136502a99ab3.pdf'],ncsug:['Hawaii tropical ginger report','https://hortscans.ces.ncsu.edu/file/../uploads/n/e/new_trop_57f53584f0979.pdf'],vase1:['Lacy Bird, vase life','https://lacybird.com/guides/care/vase-life/'],vase2:['Flowerbee, vase life','https://flowerbee-hk.com/blogs/flower-delivery/typical-vase-life-of-the-most-popular-flowers'],grow:['Growperma, weeks to bloom','https://growperma.com/blog/cut-flower-garden-layout-companions-and-what-to-grow'],kew:['Kew Gardens, where it is from',f=>'https://powo.science.kew.org/results?q='+encodeURIComponent(f.latin)],wiki:['Wikipedia',f=>'https://en.wikipedia.org/w/index.php?search='+encodeURIComponent(f.latin)],kementan:['Kementan, krisan 2023','https://epublikasi.pertanian.go.id/berkala/index.php/WA/article/download/3863/3946/8167'],kementan2:['Kementan, main local cut flowers','https://repository.pertanian.go.id/bitstreams/3e66bdd7-c123-4e6a-b933-e472dc5732b7/download'],balithi:['Balithi, Indonesian varieties','https://repository.pertanian.go.id/bitstreams/857c32f2-7874-490c-b788-21b357962f44/download'],balittra:['Balittra, sedap malam','https://repository.pertanian.go.id/server/api/core/bitstreams/d2a64b4d-f392-41b6-9222-089380fb63e7/content'],simpan:['Kementan, keeping sedap malam fresh','https://repository.pertanian.go.id/bitstreams/472de5e8-c481-4052-8447-895ff2aabe42/download'],rawabelong:['Kementan, demand for cut flowers','https://hortikultura.pertanian.go.id/wp-content/uploads/2018/09/Permintaan-Bunga-Potong.pdf'],katalog:['Kementan floriculture catalogue','https://data.hortikultura.pertanian.go.id/webi/uploads/webinarfile/2021/55/NEW_2_KATALOG_FLORIKULTURA_2020.pdf'],mongabay:['Mongabay, gemitir in Plaga','https://mongabay.co.id/2019/02/10/berkunjung-ke-plaga-saat-panen-gemitir-tiba/'],mongabay2:['Mongabay, Wanagiri flower farmers','https://mongabay.co.id/2018/12/18/transformasi-petani-bunga-wanagiri-demi-mengurangi-perambahan-hutan-lindung/'],mongabay3:['Mongabay, Bali Botanic Garden orchids','https://mongabay.co.id/2021/03/29/ketekunan-perempuan-peneliti-kultur-jaringan-tanaman-langka-dan-endemik-di-bali/'],liputan:['Liputan6, keeping a bouquet fresh','https://www.liputan6.com/lifestyle/read/5923427/tips-mempertahankan-buket-bunga-segar-lebih-tahan-lama'],lunox:['Lunox Florist, peony season','https://lunoxflorist.id/bunga/peony'],expat:['Expat Indonesia, florists','https://expat.or.id/info/floristsinindonesia.html'],denpasar:['Antara, the flower of Denpasar','https://bali.antaranews.com/tag/maskot-kota-denpasar/3']};
 let F,V,bgk='pop';
 function open_(id,vi=0,push=1){F=BY[id];if(!F)return;V=F.v[vi]||F.v[0];if(push)history[sheet.classList.contains('on')?'replaceState':'pushState']({c:1},'','#'+id+(vi?'-'+(vi+1):''));card();sheet.classList.add('on');document.body.style.overflow='hidden';sheet.scrollTop=0;requestAnimationFrame(()=>sheet.focus({preventScroll:true}))}
 function shut(){sheet.classList.remove('on');document.body.style.overflow='';if(cur)setT(document.documentElement,cur.t)}
-function card(){const t=V.t,longest=Math.max(...F.name.split(' ').map(w=>w.length)),wide=innerWidth>=900,room=wide?innerWidth*.48-110:innerWidth-32;setT(sheet,t);sheet.setAttribute('aria-label',F.name);
+function card(){const t=V.t,longest=Math.max(...F.name.split(' ').map(w=>w.length)),wide=innerWidth>=900,room=wide?innerWidth*.58-110:innerWidth-32;setT(sheet,t);sheet.setAttribute('aria-label',F.name);
  const ns=Math.min(wide?110:66,Math.floor(room/(longest*.53)));
  sheet.innerHTML=`<div class="stage" style="--stage:${t[bgk]||PAPER}"><div class="top">${ic('x','x','Close')}<div>${ic('l','p','Flower before')}${ic('r','n','Next flower')}</div></div><img class="big in${V.z<500?" sm":""}" src="${big(V)}" alt="${F.name}, ${V.n}">
  <div class="bgs"><div role="group" aria-label="Backdrop">${[['paper','Paper',PAPER],['pop','Opposite, pale',t.pop],['bold','Opposite, bold',t.bold],['same','Same family',t.same]].map(([k,n,c])=>`<button class="sw${k===bgk?' on':''}" data-bg="${k}" style="background:${c}" aria-label="${n} backdrop"></button>`).join('')}</div><button class="rn" data-a="rain">Rain only these</button></div></div>
- <div class="body"><div><h2 class="nm" style="--ns:${ns}px">${F.name}</h2><p class="lt">${F.latin}</p><p class="mean">${F.mean}</p></div>
+ <div class="body"><div><h2 class="nm" style="--ns:${ns}px">${F.name}</h2><p class="lt">${F.nama&&F.nama!=='-'?F.nama+' · ':''}${F.latin}</p>
+ <div class="mk">${[...F.marks].map(k=>`<span>${mi(k)}${TIER[k]}</span>`).join('')}${[...'csukdep'].filter(k=>F.flags.includes(k)&&!(k==='p'&&F.flags.includes('c'))).map(k=>`<span class="${'cp'.includes(k)?'w':''}">${mi(k)}${FLAG[k]}</span>`).join('')}</div></div>
+ <div class="gl"><div><small>Lasts in the vase</small><b>${/~/.test(F.vase[0])?'~':''}${days(F)} <i>${dw(F)}</i></b><p>${LONG(num(F.vase[1]))}</p>${bar(num(F.vase[0]),num(F.vase[1]))}</div>
+ <div><small>How easy to bloom</small><b>${F.ease}<i> out of 10</i></b><p>${EASE(F.ease)}</p>${pips(F.ease,10)}</div>
+ <div><small>Time to bloom</small><b class="wd">${til(F.time)}</b><p>${CLIM[F.clim]}</p></div>
+ <div><small>Price in Indonesia</small><b class="wd">${PRICE[F.price]}</b><p>Level ${F.price} of 5</p>${pips(F.price,5)}</div></div>
  ${F.v.length>1?`<div><h3>${F.v.length} looks</h3><div class="vars">${F.v.map((v,i)=>`<button data-i="${i}" class="${v===V?'on':''}"><img src="${small(v)}" alt=""><span>${v.n}</span></button>`).join('')}</div></div>`:''}
+ <div><h3>Care</h3><p class="care">${F.care}</p></div>
+ <div><h3>From the ground to the vase</h3><div class="jr">
+ <div>${grow(F.from,t)}<div><small>Grows from</small><b>${FROM[F.from]}</b><p>${/^(China|Japan|South|Mexico|Turkey|Europe|Greece|Madagascar|Colombia|Brazil|India|Indonesia|Peru|Chile|Australia|North|Central|East|West|The |Tropical|Southeast|Asia|Africa|Northern|Southern|Western|Eastern|Caucasus|Sicily|Portugal|Himalaya|Pacific|Peninsular|From)/.test(F.orig)?'From '+F.orig.replace(/^From /,'').replace(/^The /,'the '):F.orig}</p></div></div>
+ <div>${cutArt(t)}<div><small>Cut when</small>${stages(F.stage,t)}<p>${F.cut}</p></div></div>
+ <div>${boxArt(t,F.flags.includes('u'))}<div><small>Travels at</small><b>${til(F.temp)}</b><p>${F.ship}</p></div></div>
+ <div>${vaseArt(t)}<div><small>After cutting</small><b>${days(F)} ${dw(F)} in water</b><p>Fresh water and a clean cut every 2 to 3 days. Keep it out of the sun.</p></div></div></div></div>
+ <div><h3>In Indonesia</h3><div class="idn"><div><svg viewBox="0 0 24 24">${MI.L}</svg><p><b>Local version</b>${til(F.local)}</p></div><div><svg viewBox="0 0 24 24">${MI.X}</svg><p><b>Premium version</b>${til(F.prem)}</p></div></div></div>
+ <div><h3>Good to know</h3><ul class="did"><li>${F.f1}</li><li>${F.f2}</li></ul></div>
  <div class="two">${eye(F.angle,t)}<p><span class="k">Best ${ANG[F.angle][0].toLowerCase()}, ${ANG[F.angle][1]}</span>${F.why}</p></div>
- <dl class="facts"><dt>Job</dt><dd>${F.role}</dd><dt>Kinds</dt><dd>${F.forms.join(', ')}</dd><dt>This photo</dt><dd>${V.n}, ${ANG[V.a][0].toLowerCase()}</dd></dl>
- <div class="two">${wheel(t)}<div class="sws"><div><i style="background:${t.petal}"></i><b>${t.pale?'Heart':'Petal'}</b><em>${Math.round(t.base)}°</em></div><div><i style="background:${t.name}"></i><b>Its opposite</b><em>${Math.round(t.opp)}°</em></div><div><i style="background:${t.third}"></i><b>${t.own?'Its second colour':'A third away'}</b><em>${Math.round(t.t)}°</em></div><div><i style="background:${t.pop};box-shadow:0 0 0 1px rgba(60,40,20,.15)"></i><b>Backdrop</b><em>${cr(t.name,t.pop).toFixed(1)}:1</em></div></div></div></div>`;fitName()}
+ <dl class="facts"><dt>Name</dt><dd>${F.mean}</dd><dt>Job</dt><dd>${F.role}</dd><dt>Kinds</dt><dd>${F.forms.join(', ')}</dd></dl>
+ <div class="two">${wheel(t)}<div class="sws"><div><i style="background:${t.petal}"></i><b>${t.pale?'Heart':'Petal'}</b><em>${Math.round(t.base)}°</em></div><div><i style="background:${t.name}"></i><b>Its opposite</b><em>${Math.round(t.opp)}°</em></div><div><i style="background:${t.third}"></i><b>${t.own?'Its second colour':'A third away'}</b><em>${Math.round(t.t)}°</em></div><div><i style="background:${t.pop};box-shadow:0 0 0 1px rgba(60,40,20,.15)"></i><b>Backdrop</b><em>${cr(t.name,t.pop).toFixed(1)}:1</em></div></div></div><div class="src"><h3>Sources</h3><p>${F.src.map(k=>{const[n,u]=SRC[k];return`<a href="${typeof u==='function'?u(F):u}" target="_blank" rel="noopener">${n}</a>`}).join(', ')}</p><p>A ~ means a florist's rule of thumb, not a figure from these pages. The ease and price levels are our own ratings. No warning mark does not mean a flower is safe to eat, so check first with pets and children.</p></div></div>`;fitName()}
 function fitName(){const n=sheet.querySelector('.nm');if(!n)return;let z=parseFloat(getComputedStyle(n).fontSize);while(n.scrollWidth>n.clientWidth&&z>26)n.style.setProperty('--ns',--z+'px')}
 rw=innerWidth;size();
 function fitWord(){const w=document.querySelector('.word'),r=document.createRange();r.selectNodeContents(w);w.style.fontSize='100px';const k=r.getBoundingClientRect().width;w.style.fontSize=Math.min(W*.93/k*100,HH*.62)+'px'}
