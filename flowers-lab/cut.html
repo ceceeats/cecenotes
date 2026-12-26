@@ -1,0 +1,21 @@
+<!doctype html><meta charset=utf-8><meta name=robots content=noindex><title>cut</title><style>body{margin:0;background:#fff;overflow:hidden}canvas{display:block}pre{font:9px monospace;white-space:pre-wrap;height:20px;overflow:hidden;margin:0}</style><canvas id=c width=1520 height=760></canvas><pre id=o>loading</pre><script type=module>
+// ids=pageid[:x0,y0,x1,y1 as % crop],... ; press n for the next one
+import {removeBackground} from 'https://esm.sh/@imgly/background-removal@1.5.5';
+const q=new URLSearchParams(location.search),ids=q.get('ids').split(';'),x=c.getContext('2d'),res=[];let cur=-1;
+const o=document.getElementById('o');
+async function one(s){const [id,cr]=s.split(':');
+ const j=await(await fetch('https://commons.wikimedia.org/w/api.php?origin=*&action=query&format=json&pageids='+id+'&prop=imageinfo&iiprop=url|extmetadata&iiextmetadatafilter=Artist|LicenseShortName|LicenseUrl&iiurlwidth=1920')).json();
+ const p=j.query.pages[id],ii=p.imageinfo[0],d=document.createElement('div');d.innerHTML=(ii.extmetadata.Artist||{}).value||'';
+ const meta=[id,p.title,d.textContent.trim().replace(/\s+/g,' ').slice(0,60),(ii.extmetadata.LicenseShortName||{}).value].join(' ~ ');
+ const b=await (async()=>{for(let n=0;n<8;n++){try{const z=await fetch(ii.thumburl||ii.url);if(z.ok)return await createImageBitmap(await z.blob())}catch(e){}await new Promise(f=>setTimeout(f,1500+n*1500))}throw 'photo'})();
+ let [a,e,f,g]=(cr||'0,0,100,100').split(',').map(v=>v/100);const w=(f-a)*b.width,h=(g-e)*b.height,k=Math.min(1,1600/Math.max(w,h));
+ const t=new OffscreenCanvas(w*k|0,h*k|0);t.getContext('2d').drawImage(b,a*b.width,e*b.height,w,h,0,0,t.width,t.height);
+ const r=await removeBackground(await t.convertToBlob({type:'image/png'}),{model:q.get('m')||'isnet_fp16'});
+ const im=await createImageBitmap(r),t2=new OffscreenCanvas(im.width,im.height),y=t2.getContext('2d');y.drawImage(im,0,0);
+ const D=y.getImageData(0,0,im.width,im.height).data;let X0=1e9,Y0=1e9,X1=0,Y1=0;for(let v=0;v<im.height;v++)for(let u=0;u<im.width;u++)if(D[(v*im.width+u)*4+3]>40){if(u<X0)X0=u;if(u>X1)X1=u;if(v<Y0)Y0=v;if(v>Y1)Y1=v}
+ return{im,box:[X0,Y0,X1-X0+1,Y1-Y0+1],meta}}
+function show(p){cur=p;x.fillStyle='#000';x.fillRect(0,0,1520,760);for(let g=0;g<2;g++){const r=res[p*2+g];if(!r||!r.im)continue;const [a,b,w,h]=r.box,C=760,k=Math.min((C-4)/w,(C-4)/h,1.6),t=new OffscreenCanvas(C,C),y=t.getContext('2d');y.imageSmoothingQuality='high';y.drawImage(r.im,a,b,w,h,2,2,w*k,h*k);const d=y.getImageData(0,0,C,C),q=d.data;
+ for(let j=0;j<q.length;j+=4){const m=Math.round(q[j+3]/255*31);if(!m){q[j]=q[j+1]=q[j+2]=0}q[j]=q[j]&252|m>>3;q[j+1]=q[j+1]&254|m>>2&1;q[j+2]=q[j+2]&252|m&3;q[j+3]=255}x.putImageData(d,g*760,0)}o.textContent=(p+1)+' / '+Math.ceil(ids.length/2)+' '+[0,1].map(g=>ids[p*2+g]).join(' | ')}
+addEventListener('keydown',e=>{if(e.key=='n')show(cur+1)});
+let log=crossOriginIsolated+' '+navigator.hardwareConcurrency+'\n';for(let i=0;i<ids.length;i++){try{res[i]=await one(ids[i]);log+=res[i].meta+' '+res[i].box.slice(2)+'\n'}catch(e){res[i]={};log+=ids[i]+' ERR '+e+'\n'}document.title=(i+1)+' of '+ids.length}show(0);o.textContent=log+'ALLDONE';
+</script>
