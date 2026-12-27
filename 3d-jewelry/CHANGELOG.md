@@ -75,3 +75,10 @@
 - Setting as drawn: straight polished wall, bevelled back frame, three slim bar prongs ending in round beads over the stone. Open back by default so the stone stays bright.
 - Real pear cut with crown and pavilion facets, light traced through them. Rolled ribbon butterfly back.
 - Parts keep the sheet's proportions at every size, with a floor where silver would be too thin. New: Prong bead size. Earrings v2 lives in /3d-jewelry/earrings/v2/; v27 stays live as it was.
+
+## v29
+- Dominic and Jackie's traced from the design sheet by pixel and laid over it to check. Petals have the traced width all along and a round tip; the bowl curves up with no fold; side and lower petals lean forward, the top one stands straight, as in the side view.
+- Heart beads, ring, loops, prong beads and pear curve at the sheet's sizes. The sheet's small round ring is back as the default bail; "Link edge on" stays as the other choice.
+- Thinner bezel. Prongs are half sunk into the bezel wall and flow out of it.
+- Silver tones sampled from the sheet, soft satin petals darkening toward the heart, darker contour lines, no pink.
+- Try-on ear redrawn as a woman's ear with a small round lobe (16 mm). Earrings v3 lives in /3d-jewelry/earrings/v3/; v28 stays live as it was.
