@@ -68,3 +68,10 @@
 - Export STL gives five closed meshes in mm: flower with post, jump ring, setting, stone for reference, whole earring.
 - Earrings live in /3d-jewelry/earrings/ on their own: delete the folder and the button disappears. Phone: all six modes fit on one line. v26 stays live as it was.
 - /3d-jewelry/ opens the newest version again (the page had become empty).
+
+## v28
+- Dominic and Jackie's rebuilt from the design sheet, measured part by part. Petals are deep spoons with a satin, brushed face and a fine polished wire edge; seven small round beads at the heart; neat collar where the post joins.
+- Links are about half the old size and sit edge on, tucked behind the petals and the tip ("Ring as drawn" gives the sheet's small round ring).
+- Setting as drawn: straight polished wall, bevelled back frame, three slim bar prongs ending in round beads over the stone. Open back by default so the stone stays bright.
+- Real pear cut with crown and pavilion facets, light traced through them. Rolled ribbon butterfly back.
+- Parts keep the sheet's proportions at every size, with a floor where silver would be too thin. New: Prong bead size. Earrings v2 lives in /3d-jewelry/earrings/v2/; v27 stays live as it was.

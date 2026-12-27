@@ -35,6 +35,7 @@ This repo is public, so never commit prices, supplier or factory names, order nu
 - Sizes: charm rings and the smallest pendants use 0.4 mm wire. Charm = plate up to about 5 mm, pendant = above 5 mm (1 cm and 1.5 cm standard), measured without the ring. CA022 is the standard charm chain, CA035 middle, GD040 for thicker pieces.
 - Signet: round inside; the band tapers up from the sides to the face like a low pyramid, straighter toward the top, slim sides to save gold.
 - Stones (bezel set birthstones): the bezel is the lab body with an open frame window. By default the metal is flush with the top of the stone and with the tip; thin wall; grip holds slightly over the stone's edge. Dangle = one ring on top; Double = rings top and bottom.
+- Earrings: follow the design sheet part by part (petal curve, wire edge, bail, prongs, frame, butterfly), measured from every view, never a simplified version. Links sit edge on, not front facing. Back stays open so light reaches the stone; the 925 never covers it. Small, slim, evenly polished parts.
 - Catalogue: never show or commit the factory's name, prices, order numbers or their branding panel.
 - Metals must never render black: keep the bright studio light.
 
