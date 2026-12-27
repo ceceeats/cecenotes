@@ -60,3 +60,11 @@
 - Rings: Dangle (one ring on top) or Double ring (top and bottom). Opening, wire and position for each ring, rings turned 90° or front facing, how far they fuse in.
 - 12 birthstones by month plus white topaz, pink CZ, champagne, smoky. Metals 14k, 18k, rose, white, 925; polish, satin, matte. Live size, depth, metal weight and stone carat.
 - Swing view, Front, Side, Top. Series tab saves each stone with a picture on this device. The link in the address bar keeps the exact design.
+
+## v27
+- New Earrings mode (6th button) with the first design, Dominic and Jackie's: a sculpted frangipani stud, a jump ring and a pear drop in a three prong setting, each a separate moving part. Swing moves the ring and the drop, the flower stays on the ear.
+- Opens at a 5 mm pear (14.6 mm total). Size buttons 5, 6, 8, 12 mm pear; 12 is the sheet as drawn. Pear, flower, link, petal metal, loop wire and post all adjust; drag the dots on the mm grid to size the parts, with an average lobe drawn behind.
+- Try on shows it at true scale on an anatomically measured ear (60 mm tall, lobe 18 × 18.5 mm), with small, average and large ears; laptop compares three sizes side by side.
+- Export STL gives five closed meshes in mm: flower with post, jump ring, setting, stone for reference, whole earring.
+- Earrings live in /3d-jewelry/earrings/ on their own: delete the folder and the button disappears. Phone: all six modes fit on one line. v26 stays live as it was.
+- /3d-jewelry/ opens the newest version again (the page had become empty).

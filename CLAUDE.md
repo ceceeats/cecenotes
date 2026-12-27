@@ -29,7 +29,7 @@ This repo is public, so never commit prices, supplier or factory names, order nu
 - Every screenshot or picture sent to Cece carries a visible label in its bottom corner; combined views are lettered A, B, C, D and explained.
 
 ## Pendant Lab (/3d-jewelry/)
-- Modes: Charm, Pendant, Signet ring, Catalogue, Stones. Add-ons live in their own folders and plug in through the `LABX` hooks: `/3d-jewelry/catalog/` (Catalogue) and `/3d-jewelry/bezel/` (Stones). Deleting an add-on folder must only remove its button; the rest of the lab keeps working. When adding a hook, wrap the previous one (see `bezel/bezel.js`), never overwrite it.
+- Modes: Charm, Pendant, Signet ring, Catalogue, Stones, Earrings. Add-ons live in their own folders and plug in through the `LABX` hooks: `/3d-jewelry/catalog/` (Catalogue), `/3d-jewelry/bezel/` (Stones) and `/3d-jewelry/earrings/` (Earrings). Deleting an add-on folder must only remove its button; the rest of the lab keeps working. When adding a hook, wrap the previous one (see `bezel/bezel.js`), never overwrite it.
 - Every mode works with every lab tool: ring tab, chain, depth and edges, metal, finish, mm grid, try-on, undo and redo, export.
 - Rings: the default is a fused teardrop ring, point down, that just touches the body (grown out of the edge, not a blend that fills the shape). Turned 90° rings fuse as smoothly as front facing ones. A ring sizes itself to the chosen chain with a 0.3 mm gap; a chain can never pass through a ring too small for it.
 - Sizes: charm rings and the smallest pendants use 0.4 mm wire. Charm = plate up to about 5 mm, pendant = above 5 mm (1 cm and 1.5 cm standard), measured without the ring. CA022 is the standard charm chain, CA035 middle, GD040 for thicker pieces.
